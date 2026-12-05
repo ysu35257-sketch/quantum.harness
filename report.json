@@ -1,0 +1,30 @@
+{
+  "validator": "ed-knabe-design (fallback env, manifest-certified)",
+  "topic": "knabe-design-space",
+  "acceptance_gate": {
+    "(a) all square runs pass": true,
+    "(b) all heisenberg runs fail": true,
+    "(c) residuals < 1e-8": true
+  },
+  "metrics": {
+    "separating_candidates": 0,
+    "min_square_margin_overall": 0.3900959858330175,
+    "max_heisenberg_margin_overall": 0.5226743450739422,
+    "calibration_floor": 1
+  },
+  "separating": [],
+  "binding_constraints": {
+    "heisenberg_hardest_run": {
+      "n_sites": 8,
+      "gap_lo": 0.5226743450739422,
+      "requirement": "gamma(N) > this gap to kill the run"
+    },
+    "square_hardest_run": {
+      "n_sites": 10,
+      "gap_lo": 0.3900959858330175,
+      "requirement": "gamma(N) < this gap to pass the run"
+    },
+    "monotone_family_note": "gamma(N) = g_inf(1 - c/N^alpha) is increasing in N; separation needs gamma(N_heis_binding) > heis_gap AND gamma(N_sq_binding) < sq_gap simultaneously."
+  },
+  "errors": []
+}
