@@ -1,0 +1,55 @@
+% references.bib — contract-cheaper survey (verified 2026-12-06)
+@article{pan2021sycamore,
+  author  = {Pan, Feng and Tong, Zhou and Yuan, Pan},
+  title   = {Solving the sampling problem of the {Sycamore} quantum supremacy circuits},
+  journal = {arXiv preprint arXiv:2111.03011},
+  year    = {2021},
+  note    = {Tc = 3.489e18 overall (2^16 sub-tasks), space 2^30; big-batch method}
+}
+@article{gray2021hyper,
+  author  = {Gray, Johnnie and Kourtis, Stefanos},
+  title   = {Hyper-optimized tensor network contraction},
+  journal = {Quantum},
+  volume  = {5},
+  pages   = {410},
+  year    = {2021},
+  note    = {arXiv:2002.01935; hyper-optimization; >10,000x Sycamore speed-up estimate}
+}
+@article{gray2024approx,
+  author  = {Gray, Johnnie and Chan, Garnet Kin-Lic},
+  title   = {Hyper-optimized approximate contraction of tensor networks with arbitrary geometry},
+  journal = {Phys. Rev. X},
+  volume  = {14},
+  number  = {1},
+  pages   = {011009},
+  year    = {2024}
+}
+@misc{omeco2026,
+  author  = {Liu, Giggle},
+  title   = {One more einsum contraction order ({OMECO}): {TreeSA} in {Rust}},
+  howpublished = {\url{https://onlybits.org/GiggleLiu/omeco}},
+  year    = {2026},
+  note    = {Matched-budget beats cotengra on sycamore_53_20_0 (tc 59.91 vs 66.03), surfacecode_d21, ksg, qft_27; serialized trees published}
+}
+@misc{refinement2026,
+  author  = {{Local-refinement authors}},
+  title   = {Bond-dimension scaling of a local-refinement advantage over hyperoptimized tensor-network contraction on {Sycamore}-like topologies},
+  eprint  = {arXiv, INSPIRE 3149952},
+  year    = {2026},
+  note    = {NNI refinement +0.30 bits (1.23x) at n=53; serialized trees + portable executor}
+}
+@misc{cotengra,
+  author  = {{cotengra developers}},
+  title   = {cotengra: hyper-optimized tensor network contraction},
+  howpublished = {\url{https://github.com/dme/cotengra}},
+  note    = {pip-installable exact-cost oracle; benchmarking docs}
+}
+@article{markov2008,
+  author  = {Markov, Igor and Shi, Yaoyun},
+  title   = {Simulating quantum circuits by contracting tensor networks},
+  journal = {SIAM Journal on Computing},
+  volume  = {38},
+  number  = {4},
+  pages   = {1568--1623},
+  year    = {2008}
+}
