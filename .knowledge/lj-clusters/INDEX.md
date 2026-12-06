@@ -24,3 +24,16 @@
 `ljcore.py` (energy+analytic gradient+L-BFGS), `structures.py` (seed
 generators), `optimizers.py` (BH/MH/DE/SA + multiprocessing portfolio),
 `validate.py` (independent pure-Python recompute), `run_bounty.py` (driver).
+
+## Cycle 7 additions (five improvement paths, 2026-12-06 20:00-21:40)
+
+| File | Content |
+|---|---|
+| `doye_full/dataset.json` | Full Doye table parsed (156 structures; 148 records recomputed & verified, 0 mismatches) |
+| `FIVE_PATHS_NOTES.md` | Implementation notes for paths 1-5 |
+| `../../tracks/lj/solutions/lj-bounty-117/build_dataset.py` | Dataset builder (path 4) |
+| `../../tracks/lj/solutions/lj-bounty-117/gnnp_model.py` | MPNN: energy-weighted loss (path 2), motif conditioning (path 3) |
+| `../../tracks/lj/solutions/lj-bounty-117/gnn_campaign.py` | GNN seed -> LBFGS -> BH relay (path 1) + 3-round active learning (path 5) |
+| `../../tracks/lj/solutions/lj-bounty-117/exclude_gnn_analysis.py` | Extended exclusion analysis |
+
+Environment: torch 2.15.0+cpu installed in `.venv` (first GNN cycle).

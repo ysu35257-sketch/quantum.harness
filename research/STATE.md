@@ -50,3 +50,21 @@
   back to the record or to HIGHER minima — no lower minimum found in the
   explored neighbourhood. See tracks/lj/results/lj-bounty/{report.html,
   report.json} and exclusion_analysis.json.
+
+---
+
+# Challenge #117 — Track 5 cycle 7 (2026-12-06 20:00): five improvement paths
+
+- stage: run               # five paths executed this cycle
+- overrides:
+  - 2026-12-06: unattended automation run; all five improvement paths
+    executed in ROI order: (1) GNN seed + BH relay, (2) energy-weighted
+    loss, (3) motif-conditioned seeds, (4) full Doye N<=150 dataset,
+    (5) active-learning loop x3 rounds. torch 2.15.0+cpu installed into
+    .venv. Doye LJ.tar (156 structures) fetched -> .knowledge/lj-clusters/
+    doye_full/ (148 records verified, 0 mismatches).
+- code (new this cycle): build_dataset.py, gnnp_model.py (MPNN, energy
+  loss, motif conditioning), gnn_campaign.py (BH relay + active learning),
+  smoke_test.py — all under tracks/lj/solutions/lj-bounty-117/.
+- kill criterion unchanged: if no record beaten after all five paths,
+  record exclusion region (GNN-seed+BH covered neighbourhood) as deliverable.

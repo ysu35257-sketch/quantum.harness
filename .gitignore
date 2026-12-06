@@ -89,3 +89,7 @@ skills/autoresearch-topics
 
 # idea-writer output (local working artifacts; deliverables flow through PRs/issues)
 /articles/
+
+# Cycle 7: curated Doye dataset only (raw tar + extracted point files regenerable)
+.knowledge/lj-clusters/doye_full/LJ.tar
+.knowledge/lj-clusters/doye_full/[0-9]*

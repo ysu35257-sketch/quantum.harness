@@ -1,0 +1,9 @@
+[2026-12-06 21:06:43] training round 0 (Doye table, 156 structures, 20 epochs)
+epoch   0  loss 64.4909
+epoch  10  loss -377.3353
+epoch  19  loss -393.1224
+[2026-12-06 21:27:44] round-0 training done in 1260.9s
+[2026-12-06 21:27:44] === active-learning round 1/3 ===
+[2026-12-06 21:37:15] training round 0 (Doye table, 156 structures, 20 epochs)
+epoch   0  loss 64.4909
+epoch  10  loss -377.3353
