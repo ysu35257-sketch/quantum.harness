@@ -31,3 +31,22 @@
 - Next stage (db): build benchmark harness reproducing published costs with
   cotengra/OMECO where installable; then validator (independent ~50-line
   exact-integer cost checker + negative-control self-tests).
+
+---
+
+# Challenge #117 (Track 5, lj-bounty-117) — parallel state
+
+- topic: challenge-117-lj-bounty  # beat a Doye-table LJ cluster record
+- prey: 38, 75, 76, 77, 98, 102, 103, 104  # deceptive sizes (narrow funnels)
+- baseline: .knowledge/lj-clusters/{BASELINE.md,doye_records.json} (external)
+- code: tracks/lj/solutions/lj-bounty-117/ (from scratch)
+- stage: done               # topics -> db -> validator -> run -> done
+- records_beaten: 0  # negative result; exclusion region delivered
+- outcome: portfolio (BH/MH/SA/DE x 8 seeds x 350 steps) +
+  campaign v2 (record-seeded rsBH x2 scales + bigkick + rsMH,
+  6 seeds x 3 methods x 60 steps, 192 runs) — every run converged back
+  onto the record itself (best - record <= 5e-7 eps << 1e-6 margin).
+  Record robustness: perturb-and-rerelax tests (1-10% kicks) all relax
+  back to the record or to HIGHER minima — no lower minimum found in the
+  explored neighbourhood. See tracks/lj/results/lj-bounty/{report.html,
+  report.json} and exclusion_analysis.json.
