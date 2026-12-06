@@ -68,3 +68,24 @@
   smoke_test.py — all under tracks/lj/solutions/lj-bounty-117/.
 - kill criterion unchanged: if no record beaten after all five paths,
   record exclusion region (GNN-seed+BH covered neighbourhood) as deliverable.
+
+---
+
+# Challenge #117 — Track 5 cycle 8 (2026-12-07 00:15): GNN campaign run, paused
+
+- stage: run               # campaign round 1 done (8/8 prey); paused before round-2 retrain
+- paused: user requested save-and-pause mid-campaign (2026-12-07 00:13)
+- campaign status (gnn_campaign.py --rounds 3 --epochs 20 --seed 20261206):
+  - round-0 training: 807s, loss 64.49 -> -393.12 (converged)
+  - round 1 COMPLETE for all 8 prey (38,75,76,77,98,102,103,104):
+    best gaps: N38 +4.02 (tmpl), N75 +24.85, N76 +15.41, N77 +21.03,
+    N98 +23.87, N102 +22.06, N103 +24.97, N104 +28.51 — NO record beaten
+  - round-2 retraining was killed at epoch ~0; gnn_model.pt = round-1 model
+  - checkpoint: gnn_campaign_results.json has 8 (round,N) pairs;
+    resume skips them automatically (verified working)
+- resume command (same as before):
+  cd tracks/lj/solutions/lj-bounty-117 &&
+  .venv/Scripts/python.exe -u gnn_campaign.py --rounds 3 --epochs 20 --seed 20261206
+- commit c17af8e (fork gap-hunters branch synced after push of a918a25)
+- next steps after resume: rounds 2-3 -> exclude_gnn_analysis.py ->
+  make_gnn_report.py -> validate candidates -> STATE.md stage=done
