@@ -458,3 +458,27 @@
 - Next: after last 4 prey -> if 0/8, run EF (eigenvector following)
   + symmetry/motif enumeration as exhaustive closure, then
   make_phase3_report.py negative-result delivery.
+
+---
+# Challenge #117 — Track 5 phase 3 cycle 3 (2026-12-08 00:10)
+
+- stage: run (phase 3)
+- Front E: COMPLETE (cycle 1) — 159/159 published N>150 structures are
+  true stable minima; kill criterion met, no bounty from published table.
+- Front D: niching GA 7/16 runs done (38, 75x2, 76x2, 77x2), ALL converge
+  back onto the record (gap -1e-7 .. -3e-7, eps << 1e-6 margin), 0 beaten.
+  16 niches coexist throughout — parent diversity held structurally, yet no
+  deeper minimum found: competing funnels around the record are shallower.
+  Background resume launched for remaining prey 98, 102, 103, 104 (task
+  QHqFOw; duplicate process killed to avoid JSON write races).
+- EF CLOSURE CODE READY: eigenvector_following.py written this cycle —
+  analytic Hessian (validated vs FD gradients, rel err 6.7e-11), softest-mode
+  climb to first-order saddle, descend both sides, kicked starts for
+  higher saddles. Smoke test N=38: saddles found (neg=1), both sides descend
+  back to the record minimum (best_min = record within 1e-10, no beat).
+  Full run launched in background on all 8 prey (task cOR6oq, resume-safe).
+- Push: fork synced (up-to-date) this cycle.
+- Next: collect front D (8/8 prey) + EF results; if 0 beats on both ->
+  symmetry/motif enumeration closure, then make_phase3_report.py
+  negative-result delivery (exclusion region = niching neighbourhood +
+  EF-connected minima).
