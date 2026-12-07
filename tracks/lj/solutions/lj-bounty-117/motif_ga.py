@@ -223,13 +223,13 @@ def ga_run(n, record_E, rng, gens=GENS, pop=POP, anchor=0.4):
     return scored[0]
 
 
-def run_n(n, baseline, seed, anchor=0.4, gens=GENS, pop=POP):
+def run_n(n, baseline, seed, anchor=0.4, gens=GENS, pop=POP, bhsteps=60):
     rng = np.random.default_rng(seed)
     record_E = baseline[n]["energy"]
     t0 = time.time()
     best = ga_run(n, record_E, rng, gens=gens, pop=pop, anchor=anchor)
     # BH relay on the GA winner
-    x, E, hist = basin_hopping(n, seed + 777, steps=60, T=0.15,
+    x, E, hist = basin_hopping(n, seed + 777, steps=bhsteps, T=0.15,
                                 scale=0.35, seed_mode="mixed")
     if E < best[1]:
         best = (x, E)
@@ -253,6 +253,8 @@ def main():
                     help="fraction of record-anchored seeds (0 = exotic only)")
     ap.add_argument("--gens", type=int, default=GENS, help="GA generations")
     ap.add_argument("--pop", type=int, default=POP, help="population size")
+    ap.add_argument("--bhsteps", type=int, default=60,
+                    help="basin-hopping relay steps")
     args = ap.parse_args()
     prey = [int(p) for p in args.prey.split(",")]
     baseline = load_baseline()
@@ -280,7 +282,8 @@ def main():
                 continue
             log(f"=== N={n} GA seed {args.seed0 + s} anchor {args.anchor} ===")
             entry = run_n(n, baseline, args.seed0 + s, anchor=args.anchor,
-                         gens=args.gens, pop=args.pop)
+                         gens=args.gens, pop=args.pop,
+                         bhsteps=args.bhsteps)
             entry["anchor"] = round(args.anchor, 2)
             results.append(entry)
             with open(RESULTS, "w", encoding="utf-8") as fh:
