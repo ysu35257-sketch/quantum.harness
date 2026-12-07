@@ -15,3 +15,30 @@
 [2026-12-08 00:09:18] prey N=76 seed=20261208: EF (record + 6 kicks)
 8756 record=-397.492330681 beaten=False
 [2026-12-08 00:09:18] prey N=76 seed=20261208: EF (record + 6 kicks)
+[2026-12-08 01:01:25] prey N=76 seed=20261208: EF (record + 2 kicks)
+[2026-12-08 01:01:50] prey N=76 seed=20261208: best_min=-402.8948660087661 record=-402.894865882 beaten=False
+[2026-12-08 01:01:50] prey N=76 seed=20261209: EF (record + 2 kicks)
+[2026-12-08 01:02:14] prey N=76 seed=20261209: best_min=-402.8948660087661 record=-402.894865882 beaten=False
+[2026-12-08 01:02:14] prey N=77 seed=20261208: EF (record + 2 kicks)
+[2026-12-08 01:02:31] prey N=77 seed=20261208: best_min=-409.083517124515 record=-409.083516820 beaten=False
+[2026-12-08 01:02:31] prey N=77 seed=20261209: EF (record + 2 kicks)
+[2026-12-08 01:02:48] prey N=77 seed=20261209: best_min=-409.083517124515 record=-409.083516820 beaten=False
+[2026-12-08 01:02:48] prey N=98 seed=20261208: EF (record + 2 kicks)
+[2026-12-08 01:03:17] prey N=98 seed=20261208: best_min=-543.6653607708944 record=-543.665360771 beaten=False
+[2026-12-08 01:03:17] prey N=98 seed=20261209: EF (record + 2 kicks)
+[2026-12-08 01:03:43] prey N=98 seed=20261209: best_min=-543.6653607708944 record=-543.665360771 beaten=False
+[2026-12-08 01:03:43] prey N=102 seed=20261208: EF (record + 2 kicks)
+[2026-12-08 01:04:36] prey N=102 seed=20261208: best_min=-569.3636524960771 record=-569.363651903 beaten=False
+[2026-12-08 01:04:36] prey N=102 seed=20261209: EF (record + 2 kicks)
+[2026-12-08 01:05:26] prey N=102 seed=20261209: best_min=-569.3636524960771 record=-569.363651903 beaten=False
+[2026-12-08 01:05:26] prey N=103 seed=20261208: EF (record + 2 kicks)
+[2026-12-08 01:05:52] prey N=103 seed=20261208: best_min=-575.7661308702836 record=-575.766130469 beaten=False
+[2026-12-08 01:05:52] prey N=103 seed=20261209: EF (record + 2 kicks)
+[2026-12-08 01:06:16] prey N=103 seed=20261209: best_min=-575.7661308702836 record=-575.766130469 beaten=False
+[2026-12-08 01:06:16] prey N=104 seed=20261208: EF (record + 2 kicks)
+[2026-12-08 01:07:09] prey N=104 seed=20261208: best_min=-582.0866420675777 record=-582.086641676 beaten=False
+[2026-12-08 01:07:09] prey N=104 seed=20261209: EF (record + 2 kicks)
+[2026-12-08 01:08:00] prey N=104 seed=20261209: best_min=-582.0866420675777 record=-582.086641676 beaten=False
+[2026-12-08 01:08:00] DONE: 16 runs, beaten=0 []
+st_min=-582.0866420675777 record=-582.086641676 beaten=False
+[2026-12-08 01:08:00] DONE: 16 runs, beaten=0 []
