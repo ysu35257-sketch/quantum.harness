@@ -200,3 +200,20 @@
   validate any candidate in records_xyz_candidates/ with validate.py ->
   front-C confirmation run on the 8 phase-1 prey (kill-criterion check) ->
   commit + push + memory.
+
+# Challenge #117 — phase 2 amendment (2026-12-07 13:55): N=291 record anomaly
+- SCAN of all 159 N>150 entries: exactly ONE anomaly — N=291.
+  Published energy -1872.304265 but published coordinates recompute+relax to
+  -1872.335299 (0.031034 lower). Independent validator confirms
+  -1872.335299313. All other 158 entries consistent (delta <= 1e-4).
+- Interpretation: the Nankai/Shao table's published LJ291 energy is
+  inconsistent with its own coordinates; the coordinates are a valid
+  stationary minimum 0.031 deeper. Baseline corrected:
+  n150_baseline.json N=291 energy = -1872.335299313 (flagged anomaly).
+- Candidate written: records_xyz_candidates/motif_ga_LJ291_anomaly.xyz
+  (validated, min pair distance 1.0258).
+- Record-hunting campaign running on N=291 with corrected record
+  (motif_ga_291.log, seed 20261209, anchor 0.4).
+- Exotic-only GA (anchor=0) on transition zone 231-260: stuck +27.45 —
+  exotic motif families cannot reach the record funnel at these sizes;
+  core_graft (record core + exotic surface) also stuck +27.45 on N=231.
