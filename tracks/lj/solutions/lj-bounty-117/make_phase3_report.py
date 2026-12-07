@@ -51,7 +51,7 @@ d_total = len(niching)
 d_beaten = sum(1 for v in niching.values() if v.get("beaten"))
 d_converged = sum(1 for v in niching.values()
                   if abs(v.get("gap", 0)) < 1e-6)
-prey = sorted({v["n"] for v in niching})
+prey = sorted({v["n"] for v in niching.values()})
 
 # ---- EF summary ----
 ef_total = len(ef)

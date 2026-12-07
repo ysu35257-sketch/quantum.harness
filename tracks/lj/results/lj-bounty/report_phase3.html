@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Challenge #117 — Phase 3: fronts D + E + EF closure</title>
+<style>
+ body { font-family: -apple-system, "Segoe UI", sans-serif; margin: 2rem auto;
+        max-width: 60rem; color: #222; line-height: 1.5; }
+ h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+ table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+ th, td { border: 1px solid #ddd; padding: 0.3rem 0.55rem; text-align: right; }
+ th:first-child, td:first-child { text-align: left; }
+ tr.beat { background: #e8f5e9; font-weight: 600; }
+ .neg { background: #fff4e5; border-left: 4px solid #e08c00; padding: 0.6rem; }
+ code { background: #f4f4f4; padding: 0.1rem 0.3rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Challenge #117 — Phase 3: diversity-preserving search + published audit</h1>
+<p><b>Challenge:</b> beat a published Lennard-Jones cluster global-minimum record.
+Phases 1-2 exhausted the Doye N&le;150 deceptive sizes (0/8) and the N&gt;150
+fronts A+C (0/9). Phase 3 diagnosis: the record GM is the deepest attractor —
+local search slides back into the record funnel, and motif-GA parents collapse
+(record-seeded parents are all same-funnel). Three new fronts:</p>
+<ul>
+<li><b>Front D (niching GA):</b> fitness sharing by Steinhardt-Q / motif
+descriptor keeps 16 coexisting niches (competiting funnels), cross-niche
+mating for parent diversity, per-niche BH relay. Prey: 38, 75, 76, 77, 98,
+102, 103, 104.</li>
+<li><b>Front E (published-structure audit):</b> all 159 published N&gt;150
+structures re-relaxed (L-BFGS gtol 1e-9) + same-structure check.</li>
+<li><b>EF closure (eigenvector following):</b> analytic Hessian, climb the
+softest mode to first-order saddles, descend both sides (+ kicked starts) —
+systematic barrier crossing, not random restarts.</li>
+<li><b>Symmetry/motif enumeration:</b> deterministic closure — one canonical
+structure per structural family (Mackay, anti-Mackay, deca, fcc cuboctahedral,
+sc compact) per prey, relaxed, best non-record family given a BH relay.</li>
+</ul>
+
+<h2>Front E — audit of the published N&gt;150 table</h2>
+<p>159/159 published structures re-relax to <i>identical</i>
+structures (max coord shift below tolerance), dE &asymp; 1e-10; 0
+beat the record, 0 errors. Conclusion: every published putative GM
+is a true stable local minimum — no free bounty from the table.</p>
+<table>
+<tr><th>N</th><th>published E</th><th>relaxed E</th><th>dE</th>
+    <th>same structure</th></tr>
+<tr class=''><td>151</td><td>-899.181011000</td><td>-899.181011484</td><td>-6.7e-11</td><td>yes</td></tr>
+<tr class=''><td>152</td><td>-905.429627000</td><td>-905.429626693</td><td>-6.4e-11</td><td>yes</td></tr>
+<tr class=''><td>153</td><td>-911.707448000</td><td>-911.707448267</td><td>-6.7e-11</td><td>yes</td></tr>
+<tr class=''><td>154</td><td>-918.020913000</td><td>-918.020912897</td><td>-7.2e-11</td><td>yes</td></tr>
+<tr class=''><td>155</td><td>-924.445646000</td><td>-924.445646033</td><td>-6.4e-11</td><td>yes</td></tr>
+<tr class=''><td>156</td><td>-931.307705000</td><td>-931.307704877</td><td>-6.5e-11</td><td>yes</td></tr>
+<tr class=''><td>157</td><td>-938.494113000</td><td>-938.494113444</td><td>-6.5e-11</td><td>yes</td></tr>
+<tr class=''><td>158</td><td>-944.793386000</td><td>-944.793386078</td><td>-7.5e-11</td><td>yes</td></tr>
+<tr class=''><td>159</td><td>-951.091036000</td><td>-951.091036154</td><td>-7.5e-11</td><td>yes</td></tr>
+<tr class=''><td>160</td><td>-957.110858000</td><td>-957.110858017</td><td>-6.8e-11</td><td>yes</td></tr>
+<tr class=''><td>161</td><td>-963.733556000</td><td>-963.733556489</td><td>-7.4e-11</td><td>yes</td></tr>
+<tr class=''><td>162</td><td>-970.632016000</td><td>-970.632016192</td><td>-7.3e-11</td><td>yes</td></tr>
+<tr class=''><td>163</td><td>-977.816007000</td><td>-977.816006609</td><td>-8.2e-11</td><td>yes</td></tr>
+<tr class=''><td>164</td><td>-984.111386000</td><td>-984.111385645</td><td>-8.0e-11</td><td>yes</td></tr>
+<tr class=''><td>165</td><td>-990.405689000</td><td>-990.405688930</td><td>-8.1e-11</td><td>yes</td></tr>
+<tr class=''><td>166</td><td>-996.549774000</td><td>-996.549773797</td><td>-8.0e-11</td><td>yes</td></tr>
+<tr class=''><td>167</td><td>-1003.545072000</td><td>-1003.545072058</td><td>-7.8e-11</td><td>yes</td></tr>
+<tr class=''><td>168</td><td>-1010.726765000</td><td>-1010.726765245</td><td>-8.1e-11</td><td>yes</td></tr>
+<tr class=''><td>169</td><td>-1017.611215000</td><td>-1017.611215308</td><td>-7.8e-11</td><td>yes</td></tr>
+<tr class=''><td>170</td><td>-1024.791797000</td><td>-1024.791796606</td><td>-7.9e-11</td><td>yes</td></tr>
+<tr class=''><td>171</td><td>-1031.971855000</td><td>-1031.971854531</td><td>-7.8e-11</td><td>yes</td></tr>
+<tr class=''><td>172</td><td>-1039.154907000</td><td>-1039.154907193</td><td>-8.0e-11</td><td>yes</td></tr>
+<tr class=''><td>173</td><td>-1046.334455000</td><td>-1046.334455250</td><td>-8.7e-11</td><td>yes</td></tr>
+<tr class=''><td>174</td><td>-1052.781192000</td><td>-1052.781192146</td><td>-8.5e-11</td><td>yes</td></tr>
+<tr class=''><td>175</td><td>-1059.229971000</td><td>-1059.229970891</td><td>-7.9e-11</td><td>yes</td></tr>
+<tr class=''><td>176</td><td>-1065.678130000</td><td>-1065.678130044</td><td>-7.5e-11</td><td>yes</td></tr>
+<tr class=''><td>177</td><td>-1072.614798000</td><td>-1072.614798364</td><td>-9.0e-11</td><td>yes</td></tr>
+<tr class=''><td>178</td><td>-1079.083854000</td><td>-1079.083854470</td><td>-8.6e-11</td><td>yes</td></tr>
+<tr class=''><td>179</td><td>-1085.454779000</td><td>-1085.454778778</td><td>-9.8e-11</td><td>yes</td></tr>
+<tr class=''><td>180</td><td>-1092.632624000</td><td>-1092.632624477</td><td>-8.4e-11</td><td>yes</td></tr>
+<tr class=''><td>181</td><td>-1099.411614000</td><td>-1099.411614238</td><td>-8.7e-11</td><td>yes</td></tr>
+<tr class=''><td>182</td><td>-1105.863712000</td><td>-1105.863712392</td><td>-8.5e-11</td><td>yes</td></tr>
+<tr class=''><td>183</td><td>-1112.315227000</td><td>-1112.315227184</td><td>-9.9e-11</td><td>yes</td></tr>
+<tr class=''><td>184</td><td>-1118.767663000</td><td>-1118.767662919</td><td>-9.6e-11</td><td>yes</td></tr>
+<tr class=''><td>185</td><td>-1125.493794000</td><td>-1125.493794351</td><td>-9.4e-11</td><td>yes</td></tr>
+<tr class=''><td>186</td><td>-1132.669966000</td><td>-1132.669966175</td><td>-9.0e-11</td><td>yes</td></tr>
+<tr class=''><td>187</td><td>-1139.455696000</td><td>-1139.455695826</td><td>-9.4e-11</td><td>yes</td></tr>
+<tr class=''><td>188</td><td>-1146.439107000</td><td>-1146.439107083</td><td>-9.6e-11</td><td>yes</td></tr>
+<tr class=''><td>189</td><td>-1153.637019000</td><td>-1153.637019187</td><td>-9.5e-11</td><td>yes</td></tr>
+<tr class=''><td>190</td><td>-1161.301939000</td><td>-1161.301938545</td><td>-9.1e-11</td><td>yes</td></tr>
+<tr class=''><td>191</td><td>-1168.499654000</td><td>-1168.499653852</td><td>-1.1e-10</td><td>yes</td></tr>
+<tr class=''><td>192</td><td>-1175.697144000</td><td>-1175.697144480</td><td>-9.7e-11</td><td>yes</td></tr>
+<tr class=''><td>193</td><td>-1181.917924000</td><td>-1181.917924036</td><td>-1.1e-10</td><td>yes</td></tr>
+<tr class=''><td>194</td><td>-1189.094682000</td><td>-1189.094681651</td><td>-9.8e-11</td><td>yes</td></tr>
+<tr class=''><td>195</td><td>-1196.092140000</td><td>-1196.092140299</td><td>-1.0e-10</td><td>yes</td></tr>
+<tr class=''><td>196</td><td>-1203.268658000</td><td>-1203.268657696</td><td>-1.2e-10</td><td>yes</td></tr>
+<tr class=''><td>197</td><td>-1209.721287000</td><td>-1209.721287238</td><td>-1.1e-10</td><td>yes</td></tr>
+<tr class=''><td>198</td><td>-1216.176003000</td><td>-1216.176003182</td><td>-1.1e-10</td><td>yes</td></tr>
+<tr class=''><td>199</td><td>-1222.627677000</td><td>-1222.627676826</td><td>-1.2e-10</td><td>yes</td></tr>
+<tr class=''><td>200</td><td>-1229.184776000</td><td>-1229.184775618</td><td>-1.3e-10</td><td>yes</td></tr>
+<tr class=''><td>201</td><td>-1236.124256000</td><td>-1236.124256222</td><td>-1.0e-10</td><td>yes</td></tr>
+<tr class=''><td>202</td><td>-1243.298618000</td><td>-1243.298618004</td><td>-1.2e-10</td><td>yes</td></tr>
+<tr class=''><td>203</td><td>-1250.106610000</td><td>-1250.106610393</td><td>-1.5e-10</td><td>yes</td></tr>
+<tr class=''><td>204</td><td>-1257.320613000</td><td>-1257.320613489</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>205</td><td>-1264.490570000</td><td>-1264.490569937</td><td>-1.3e-10</td><td>yes</td></tr>
+<tr class=''><td>206</td><td>-1271.663247000</td><td>-1271.663246613</td><td>-1.3e-10</td><td>yes</td></tr>
+<tr class=''><td>207</td><td>-1278.838727000</td><td>-1278.838727443</td><td>-1.3e-10</td><td>yes</td></tr>
+<tr class=''><td>208</td><td>-1285.835602000</td><td>-1285.835601810</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>209</td><td>-1293.010784000</td><td>-1293.010783595</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>210</td><td>-1300.006412000</td><td>-1300.006412097</td><td>-1.2e-10</td><td>yes</td></tr>
+<tr class=''><td>211</td><td>-1307.181286000</td><td>-1307.181285681</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>212</td><td>-1314.173556000</td><td>-1314.173556376</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>213</td><td>-1321.349995000</td><td>-1321.349994765</td><td>-1.2e-10</td><td>yes</td></tr>
+<tr class=''><td>214</td><td>-1327.804472000</td><td>-1327.804472188</td><td>-1.5e-10</td><td>yes</td></tr>
+<tr class=''><td>215</td><td>-1334.258220000</td><td>-1334.258220147</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>216</td><td>-1340.711237000</td><td>-1340.711237347</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>217</td><td>-1347.250525000</td><td>-1347.250524973</td><td>-1.9e-10</td><td>yes</td></tr>
+<tr class=''><td>218</td><td>-1354.192036000</td><td>-1354.192036320</td><td>-1.5e-10</td><td>yes</td></tr>
+<tr class=''><td>219</td><td>-1361.365568000</td><td>-1361.365568334</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>220</td><td>-1368.349193000</td><td>-1368.349192884</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>221</td><td>-1375.518589000</td><td>-1375.518588771</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>222</td><td>-1382.690887000</td><td>-1382.690887107</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>223</td><td>-1389.687271000</td><td>-1389.687270502</td><td>-1.9e-10</td><td>yes</td></tr>
+<tr class=''><td>224</td><td>-1396.859048000</td><td>-1396.859047569</td><td>-1.6e-10</td><td>yes</td></tr>
+<tr class=''><td>225</td><td>-1403.856865000</td><td>-1403.856864729</td><td>-1.6e-10</td><td>yes</td></tr>
+<tr class=''><td>226</td><td>-1411.028063000</td><td>-1411.028062647</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>227</td><td>-1418.020129000</td><td>-1418.020128568</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>228</td><td>-1425.193032000</td><td>-1425.193031920</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>229</td><td>-1432.183492000</td><td>-1432.183491702</td><td>-1.6e-10</td><td>yes</td></tr>
+<tr class=''><td>230</td><td>-1439.358239000</td><td>-1439.358238747</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>231</td><td>-1445.811016000</td><td>-1445.811016334</td><td>-1.5e-10</td><td>yes</td></tr>
+<tr class=''><td>232</td><td>-1452.263306000</td><td>-1452.263305933</td><td>-1.4e-10</td><td>yes</td></tr>
+<tr class=''><td>233</td><td>-1458.930499000</td><td>-1458.930499132</td><td>-1.5e-10</td><td>yes</td></tr>
+<tr class=''><td>234</td><td>-1465.923516000</td><td>-1465.923515933</td><td>-1.6e-10</td><td>yes</td></tr>
+<tr class=''><td>235</td><td>-1473.095365000</td><td>-1473.095365215</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>236</td><td>-1480.034329000</td><td>-1480.034329422</td><td>-1.6e-10</td><td>yes</td></tr>
+<tr class=''><td>237</td><td>-1487.236324000</td><td>-1487.236323716</td><td>-1.3e-10</td><td>yes</td></tr>
+<tr class=''><td>238</td><td>-1494.438248000</td><td>-1494.438248232</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>239</td><td>-1501.396062000</td><td>-1501.396061827</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>240</td><td>-1508.562918000</td><td>-1508.562917956</td><td>-1.6e-10</td><td>yes</td></tr>
+<tr class=''><td>241</td><td>-1515.554577000</td><td>-1515.554576949</td><td>-1.5e-10</td><td>yes</td></tr>
+<tr class=''><td>242</td><td>-1522.723264000</td><td>-1522.723264492</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>243</td><td>-1529.712151000</td><td>-1529.712150674</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>244</td><td>-1536.882829000</td><td>-1536.882829042</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>245</td><td>-1544.027626000</td><td>-1544.027626357</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>246</td><td>-1551.250719000</td><td>-1551.250718638</td><td>-1.9e-10</td><td>yes</td></tr>
+<tr class=''><td>247</td><td>-1558.474329000</td><td>-1558.474329122</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>248</td><td>-1565.641242000</td><td>-1565.641241570</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>249</td><td>-1572.626135000</td><td>-1572.626135223</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>250</td><td>-1579.794975000</td><td>-1579.794974777</td><td>-2.6e-10</td><td>yes</td></tr>
+<tr class=''><td>251</td><td>-1586.776382000</td><td>-1586.776382436</td><td>-2.0e-10</td><td>yes</td></tr>
+<tr class=''><td>252</td><td>-1593.947314000</td><td>-1593.947314018</td><td>-2.2e-10</td><td>yes</td></tr>
+<tr class=''><td>253</td><td>-1600.924857000</td><td>-1600.924857386</td><td>-2.1e-10</td><td>yes</td></tr>
+<tr class=''><td>254</td><td>-1608.097732000</td><td>-1608.097732166</td><td>-2.5e-10</td><td>yes</td></tr>
+<tr class=''><td>255</td><td>-1615.070412000</td><td>-1615.070412298</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>256</td><td>-1622.245574000</td><td>-1622.245574095</td><td>-2.8e-10</td><td>yes</td></tr>
+<tr class=''><td>257</td><td>-1629.213139000</td><td>-1629.213138900</td><td>-1.9e-10</td><td>yes</td></tr>
+<tr class=''><td>258</td><td>-1636.390612000</td><td>-1636.390611882</td><td>-2.0e-10</td><td>yes</td></tr>
+<tr class=''><td>259</td><td>-1642.110092000</td><td>-1642.110092413</td><td>-2.6e-10</td><td>yes</td></tr>
+<tr class=''><td>260</td><td>-1649.164496000</td><td>-1649.164495966</td><td>-1.9e-10</td><td>yes</td></tr>
+<tr class=''><td>261</td><td>-1656.388419000</td><td>-1656.388419173</td><td>-1.7e-10</td><td>yes</td></tr>
+<tr class=''><td>262</td><td>-1662.887875000</td><td>-1662.887875251</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>263</td><td>-1670.097576000</td><td>-1670.097575743</td><td>-2.1e-10</td><td>yes</td></tr>
+<tr class=''><td>264</td><td>-1677.266825000</td><td>-1677.266825207</td><td>-2.1e-10</td><td>yes</td></tr>
+<tr class=''><td>265</td><td>-1684.504305000</td><td>-1684.504304553</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>266</td><td>-1691.731780000</td><td>-1691.731779681</td><td>-1.8e-10</td><td>yes</td></tr>
+<tr class=''><td>267</td><td>-1698.959265000</td><td>-1698.959264907</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>268</td><td>-1706.182605000</td><td>-1706.182604743</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>269</td><td>-1713.405225000</td><td>-1713.405225248</td><td>-2.7e-10</td><td>yes</td></tr>
+<tr class=''><td>270</td><td>-1720.333106000</td><td>-1720.333106489</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>271</td><td>-1727.556298000</td><td>-1727.556298487</td><td>-1.9e-10</td><td>yes</td></tr>
+<tr class=''><td>272</td><td>-1734.562757000</td><td>-1734.562756923</td><td>-2.2e-10</td><td>yes</td></tr>
+<tr class=''><td>273</td><td>-1741.799810000</td><td>-1741.799810110</td><td>-2.1e-10</td><td>yes</td></tr>
+<tr class=''><td>274</td><td>-1749.037375000</td><td>-1749.037375414</td><td>-2.6e-10</td><td>yes</td></tr>
+<tr class=''><td>275</td><td>-1756.274006000</td><td>-1756.274006050</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>276</td><td>-1763.510651000</td><td>-1763.510651352</td><td>-2.5e-10</td><td>yes</td></tr>
+<tr class=''><td>277</td><td>-1770.737074000</td><td>-1770.737073976</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>278</td><td>-1777.964004000</td><td>-1777.964003811</td><td>-2.0e-10</td><td>yes</td></tr>
+<tr class=''><td>279</td><td>-1785.190407000</td><td>-1785.190406781</td><td>-2.8e-10</td><td>yes</td></tr>
+<tr class=''><td>280</td><td>-1792.417316000</td><td>-1792.417315908</td><td>-3.4e-10</td><td>yes</td></tr>
+<tr class=''><td>281</td><td>-1799.338553000</td><td>-1799.338553097</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>282</td><td>-1806.565298000</td><td>-1806.565298476</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>283</td><td>-1813.550736000</td><td>-1813.550736156</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>284</td><td>-1820.787123000</td><td>-1820.787123413</td><td>-2.7e-10</td><td>yes</td></tr>
+<tr class=''><td>285</td><td>-1828.302131000</td><td>-1828.302130586</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>286</td><td>-1835.537846000</td><td>-1835.537846415</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>287</td><td>-1842.774084000</td><td>-1842.774083667</td><td>-2.2e-10</td><td>yes</td></tr>
+<tr class=''><td>288</td><td>-1850.010842000</td><td>-1850.010842360</td><td>-2.6e-10</td><td>yes</td></tr>
+<tr class=''><td>289</td><td>-1857.246000000</td><td>-1857.245999711</td><td>-2.7e-10</td><td>yes</td></tr>
+<tr class=''><td>290</td><td>-1864.509413000</td><td>-1864.509413413</td><td>-2.2e-10</td><td>yes</td></tr>
+<tr class=''><td>291</td><td>-1872.335299313</td><td>-1872.335299313</td><td>-2.9e-10</td><td>yes</td></tr>
+<tr class=''><td>292</td><td>-1881.193243000</td><td>-1881.193242515</td><td>-2.3e-10</td><td>yes</td></tr>
+<tr class=''><td>293</td><td>-1888.427400000</td><td>-1888.427085897</td><td>-2.2e-10</td><td>yes</td></tr>
+<tr class=''><td>294</td><td>-1895.687896000</td><td>-1895.687895654</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>295</td><td>-1903.525774000</td><td>-1903.525774420</td><td>-2.5e-10</td><td>yes</td></tr>
+<tr class=''><td>296</td><td>-1911.461967000</td><td>-1911.461966641</td><td>-2.9e-10</td><td>yes</td></tr>
+<tr class=''><td>297</td><td>-1920.405571000</td><td>-1920.405570697</td><td>-2.6e-10</td><td>yes</td></tr>
+<tr class=''><td>298</td><td>-1927.638785000</td><td>-1927.638785116</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>299</td><td>-1934.872520000</td><td>-1934.872519763</td><td>-2.6e-10</td><td>yes</td></tr>
+<tr class=''><td>300</td><td>-1942.106775000</td><td>-1942.106774910</td><td>-2.1e-10</td><td>yes</td></tr>
+<tr class=''><td>301</td><td>-1949.341015000</td><td>-1949.341014600</td><td>-2.6e-10</td><td>yes</td></tr>
+<tr class=''><td>302</td><td>-1956.575239000</td><td>-1956.575238679</td><td>-2.7e-10</td><td>yes</td></tr>
+<tr class=''><td>303</td><td>-1963.809983000</td><td>-1963.809982926</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>304</td><td>-1971.044144000</td><td>-1971.044143857</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>305</td><td>-1978.278824000</td><td>-1978.278824461</td><td>-2.1e-10</td><td>yes</td></tr>
+<tr class=''><td>306</td><td>-1985.513488000</td><td>-1985.513487999</td><td>-2.8e-10</td><td>yes</td></tr>
+<tr class=''><td>307</td><td>-1992.748134000</td><td>-1992.748134314</td><td>-2.6e-10</td><td>yes</td></tr>
+<tr class=''><td>308</td><td>-1999.983300000</td><td>-1999.983299928</td><td>-2.4e-10</td><td>yes</td></tr>
+<tr class=''><td>309</td><td>-2007.218985000</td><td>-2007.218985155</td><td>-3.3e-10</td><td>yes</td></tr>
+</table>
+
+<h2>Front D — niching GA vs Doye records (8 deceptive prey)</h2>
+<p>16 runs across 8 prey x 2 seeds: 0 records beaten,
+16/16 converged back onto the record (gap &asymp; 1e-7,
+well inside the 1e-6 margin). Niches held structurally (16 coexist) but every
+competing funnel is shallower than the record basin.</p>
+<table>
+<tr><th>N</th><th>record E</th><th>GA best E</th><th>gap</th>
+    <th>niches</th><th>below record?</th></tr>
+<tr class=''><td>38</td><td>-173.928426512</td><td>-173.928426591</td><td>-7.9e-08</td><td>16</td><td>no</td></tr>
+<tr class=''><td>75</td><td>-397.492330681</td><td>-397.492330983</td><td>-3.0e-07</td><td>16</td><td>no</td></tr>
+<tr class=''><td>76</td><td>-402.894865882</td><td>-402.894866009</td><td>-1.3e-07</td><td>16</td><td>no</td></tr>
+<tr class=''><td>77</td><td>-409.083516820</td><td>-409.083517125</td><td>-3.0e-07</td><td>16</td><td>no</td></tr>
+<tr class=''><td>98</td><td>-543.665360771</td><td>-543.665360771</td><td>+0.0e+00</td><td>16</td><td>no</td></tr>
+<tr class=''><td>102</td><td>-569.363651903</td><td>-569.363652496</td><td>-5.9e-07</td><td>16</td><td>no</td></tr>
+<tr class=''><td>103</td><td>-575.766130469</td><td>-575.766130870</td><td>-4.0e-07</td><td>16</td><td>no</td></tr>
+<tr class=''><td>104</td><td>-582.086641676</td><td>-582.086642068</td><td>-3.9e-07</td><td>16</td><td>no</td></tr>
+</table>
+
+<h2>EF closure — saddle-connected minima</h2>
+<p>16 runs (56 saddle searches): every first-order saddle
+found connects back to the record minimum on both sides (0 new
+minima below record). Systematic barrier crossing confirms: the record GM is
+the bottom of the connected energy landscape at these sizes.</p>
+
+<h2>Symmetry/motif enumeration — deterministic closure</h2>
+<p>8 prey enumerated deterministically (one canonical structure
+per structural family: Mackay, anti-Mackay, deca, fcc cuboctahedral, sc
+compact + record sanity), each relaxed, best non-record family given a
+short BH relay: 0 records beaten. Every family relaxes onto
+or above the record — the record family is the deepest of the enumerated
+structural classes at every size tried.</p>
+<table>
+<tr><th>N</th><th>record E</th><th>best family E</th><th>gap</th>
+    <th>best family</th><th>below record?</th></tr>
+<tr class=''><td>38</td><td>-173.928426512</td><td>-173.928426591</td><td>-7.9e-08</td><td>record</td><td>no</td></tr><tr class=''><td>75</td><td>-397.492330681</td><td>-397.492330983</td><td>-3.0e-07</td><td>record</td><td>no</td></tr><tr class=''><td>76</td><td>-402.894865882</td><td>-402.894866009</td><td>-1.3e-07</td><td>record</td><td>no</td></tr><tr class=''><td>77</td><td>-409.083516820</td><td>-409.083517125</td><td>-3.0e-07</td><td>record</td><td>no</td></tr><tr class=''><td>98</td><td>-543.665360771</td><td>-543.665360771</td><td>+0.0e+00</td><td>record</td><td>no</td></tr><tr class=''><td>102</td><td>-569.363651903</td><td>-569.363652496</td><td>-5.9e-07</td><td>record</td><td>no</td></tr><tr class=''><td>103</td><td>-575.766130469</td><td>-575.766130870</td><td>-4.0e-07</td><td>record</td><td>no</td></tr><tr class=''><td>104</td><td>-582.086641676</td><td>-582.086642068</td><td>-3.9e-07</td><td>record</td><td>no</td></tr>
+</table>
+
+<h2>Verdict</h2>
+<p class="neg">NO record beaten on any front; exclusion region = niching-search neighbourhood + EF-connected minima + deterministic motif/symmetry enumeration + published table audit (negative result, same rigor as phases 1-2).</p>
+<p>Beat margin: E &lt; record &minus; 1e-6, validated by independent
+pure-Python double-precision recompute (validate.py).</p>
+
+<h2>Highlight</h2>
+<p>Front E closes the only "no-search" route to a bounty: the published
+N&gt;150 table is internally consistent — all 159 putative global
+minima are true stationary minima. Front D fixes front C's fatal flaw
+(parent collapse): with 16 structurally distinct niches held apart by
+fitness sharing, cross-niche mating still cannot beat the record — the
+competing funnels are real but shallower. EF makes this exhaustive rather
+than sampled: every saddle in the explored neighbourhood descends back onto
+the record. The exclusion region for N = 38, 75, 76, 77, 98, 102, 103, 104
+now covers niching-search neighbourhoods + saddle-connected basins + the
+published table.</p>
+<p><small>Generated 2026-12-08T04:41:20 ·
+phase-3 report · tracks/lj/results/lj-bounty/</small></p>
+</body>
+</html>

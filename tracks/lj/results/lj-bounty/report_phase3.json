@@ -1,0 +1,387 @@
+{
+ "phase": 3,
+ "fronts": [
+  "D",
+  "E",
+  "EF",
+  "ENUM"
+ ],
+ "front_e_audit": {
+  "total": 159,
+  "same_structure": 159,
+  "beaten": 0
+ },
+ "front_d_niching": {
+  "runs": 16,
+  "beaten": 0,
+  "converged_onto_record": 16,
+  "prey": [
+   38,
+   75,
+   76,
+   77,
+   98,
+   102,
+   103,
+   104
+  ],
+  "best_per_n": {
+   "38": {
+    "n": 38,
+    "seed": 20261207,
+    "best": -173.92842659062876,
+    "record": -173.9284265117895,
+    "gap": -7.883926400609198e-08,
+    "beaten": false,
+    "niches": 16
+   },
+   "75": {
+    "n": 75,
+    "seed": 20261207,
+    "best": -397.4923309828756,
+    "record": -397.4923306811037,
+    "gap": -3.017719336639857e-07,
+    "beaten": false,
+    "niches": 16
+   },
+   "76": {
+    "n": 76,
+    "seed": 20261207,
+    "best": -402.89486600876603,
+    "record": -402.8948658816747,
+    "gap": -1.270913116968586e-07,
+    "beaten": false,
+    "niches": 16
+   },
+   "77": {
+    "n": 77,
+    "seed": 20261207,
+    "best": -409.08351712451497,
+    "record": -409.08351681975654,
+    "gap": -3.047584300475137e-07,
+    "beaten": false,
+    "niches": 16
+   },
+   "98": {
+    "n": 98,
+    "seed": 20261207,
+    "best": -543.6653607708944,
+    "record": -543.6653607708944,
+    "gap": 0.0,
+    "beaten": false,
+    "niches": 16
+   },
+   "102": {
+    "n": 102,
+    "seed": 20261207,
+    "best": -569.3636524960771,
+    "record": -569.3636519033726,
+    "gap": -5.927045094722416e-07,
+    "beaten": false,
+    "niches": 16
+   },
+   "103": {
+    "n": 103,
+    "seed": 20261207,
+    "best": -575.7661308702836,
+    "record": -575.7661304694622,
+    "gap": -4.0082147734210594e-07,
+    "beaten": false,
+    "niches": 16
+   },
+   "104": {
+    "n": 104,
+    "seed": 20261207,
+    "best": -582.0866420675777,
+    "record": -582.0866416760215,
+    "gap": -3.9155622744146967e-07,
+    "beaten": false,
+    "niches": 16
+   }
+  }
+ },
+ "ef_closure": {
+  "runs": 16,
+  "saddles": 56,
+  "beaten": 0
+ },
+ "symmetry_enum": {
+  "prey": 8,
+  "beaten": 0,
+  "best_per_n": {
+   "38": {
+    "n": 38,
+    "record": -173.9284265117895,
+    "best": -173.92842659062876,
+    "gap": -7.883926400609198e-08,
+    "beaten": false,
+    "best_family": "record",
+    "rows": [
+     {
+      "family": "record",
+      "E": -173.92842659062876
+     },
+     {
+      "family": "mackay_canonical",
+      "E": -164.49382130554142
+     },
+     {
+      "family": "anti_mackay",
+      "E": -164.49382130554142
+     },
+     {
+      "family": "deca",
+      "E": -101.12163373661126
+     },
+     {
+      "family": "fcc_cubo",
+      "E": -162.2116947553846
+     },
+     {
+      "family": "sc_compact",
+      "E": -169.77340366903957
+     }
+    ]
+   },
+   "75": {
+    "n": 75,
+    "record": -397.4923306811037,
+    "best": -397.4923309828756,
+    "gap": -3.017719336639857e-07,
+    "beaten": false,
+    "best_family": "record",
+    "rows": [
+     {
+      "family": "record",
+      "E": -397.4923309828756
+     },
+     {
+      "family": "mackay_canonical",
+      "E": -355.99474085897054
+     },
+     {
+      "family": "anti_mackay",
+      "E": -355.99474085897054
+     },
+     {
+      "family": "deca",
+      "E": -293.8499484225353
+     },
+     {
+      "family": "fcc_cubo",
+      "E": -390.44539945556625
+     },
+     {
+      "family": "sc_compact",
+      "E": -381.5381860553083
+     }
+    ]
+   },
+   "76": {
+    "n": 76,
+    "record": -402.8948658816747,
+    "best": -402.89486600876603,
+    "gap": -1.270913116968586e-07,
+    "beaten": false,
+    "best_family": "record",
+    "rows": [
+     {
+      "family": "record",
+      "E": -402.89486600876603
+     },
+     {
+      "family": "mackay_canonical",
+      "E": -361.6969727789364
+     },
+     {
+      "family": "anti_mackay",
+      "E": -361.6969727789364
+     },
+     {
+      "family": "deca",
+      "E": -296.36372043496044
+     },
+     {
+      "family": "fcc_cubo",
+      "E": -397.8415902574857
+     },
+     {
+      "family": "sc_compact",
+      "E": -391.341690395012
+     }
+    ]
+   },
+   "77": {
+    "n": 77,
+    "record": -409.08351681975654,
+    "best": -409.08351712451497,
+    "gap": -3.047584300475137e-07,
+    "beaten": false,
+    "best_family": "record",
+    "rows": [
+     {
+      "family": "record",
+      "E": -409.08351712451497
+     },
+     {
+      "family": "mackay_canonical",
+      "E": -365.3678383609968
+     },
+     {
+      "family": "anti_mackay",
+      "E": -365.3678383609968
+     },
+     {
+      "family": "deca",
+      "E": -313.8083290656631
+     },
+     {
+      "family": "fcc_cubo",
+      "E": -404.9750971225857
+     },
+     {
+      "family": "sc_compact",
+      "E": -399.15863091313963
+     }
+    ]
+   },
+   "98": {
+    "n": 98,
+    "record": -543.6653607708944,
+    "best": -543.6653607708944,
+    "gap": 0.0,
+    "beaten": false,
+    "best_family": "record",
+    "rows": [
+     {
+      "family": "record",
+      "E": -543.6653607708944
+     },
+     {
+      "family": "mackay_canonical",
+      "E": -480.0731412934674
+     },
+     {
+      "family": "anti_mackay",
+      "E": -480.0731412934674
+     },
+     {
+      "family": "deca",
+      "E": -407.11170461102364
+     },
+     {
+      "family": "fcc_cubo",
+      "E": -520.8516467022788
+     },
+     {
+      "family": "sc_compact",
+      "E": -517.4600429857246
+     }
+    ]
+   },
+   "102": {
+    "n": 102,
+    "record": -569.3636519033726,
+    "best": -569.3636524960771,
+    "gap": -5.927045094722416e-07,
+    "beaten": false,
+    "best_family": "record",
+    "rows": [
+     {
+      "family": "record",
+      "E": -569.3636524960771
+     },
+     {
+      "family": "mackay_canonical",
+      "E": -529.7895859785939
+     },
+     {
+      "family": "anti_mackay",
+      "E": -529.7895859785939
+     },
+     {
+      "family": "deca",
+      "E": -434.5006639748682
+     },
+     {
+      "family": "fcc_cubo",
+      "E": -546.5858027572613
+     },
+     {
+      "family": "sc_compact",
+      "E": -540.1700232430014
+     }
+    ]
+   },
+   "103": {
+    "n": 103,
+    "record": -575.7661304694622,
+    "best": -575.7661308702836,
+    "gap": -4.0082147734210594e-07,
+    "beaten": false,
+    "best_family": "record",
+    "rows": [
+     {
+      "family": "record",
+      "E": -575.7661308702836
+     },
+     {
+      "family": "mackay_canonical",
+      "E": -536.9340686106165
+     },
+     {
+      "family": "anti_mackay",
+      "E": -536.9340686106165
+     },
+     {
+      "family": "deca",
+      "E": -452.6414217852413
+     },
+     {
+      "family": "fcc_cubo",
+      "E": -552.0725375612074
+     },
+     {
+      "family": "sc_compact",
+      "E": -551.9413905230042
+     }
+    ]
+   },
+   "104": {
+    "n": 104,
+    "record": -582.0866416760215,
+    "best": -582.0866420675777,
+    "gap": -3.9155622744146967e-07,
+    "beaten": false,
+    "best_family": "record",
+    "rows": [
+     {
+      "family": "record",
+      "E": -582.0866420675777
+     },
+     {
+      "family": "mackay_canonical",
+      "E": -540.9208528693041
+     },
+     {
+      "family": "anti_mackay",
+      "E": -540.9208528693041
+     },
+     {
+      "family": "deca",
+      "E": -404.87723413931207
+     },
+     {
+      "family": "fcc_cubo",
+      "E": -559.5472593698025
+     },
+     {
+      "family": "sc_compact",
+      "E": -571.4367137521788
+     }
+    ]
+   }
+  }
+ },
+ "records_beaten": 0
+}
