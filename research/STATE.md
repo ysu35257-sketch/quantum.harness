@@ -351,3 +351,21 @@
   records_xyz_candidates/motif_ga_LJ291_anomaly.xyz intact (291 atoms,
   energy=-1872.335299313, validated data-quality correction).
 - challenge #117 track 5 CLOSED: no further cycles planned.
+
+# Challenge #117 — Track 5 cycle 19 (2026-12-07 20:00): post-closure verification re-pass
+- stage: done               # task closed since cycle 18; no new computation
+- overrides:
+  - 2026-12-07: unattended automation run; git push to fork gap-hunters FAILED
+    2x this cycle (connection reset + connect timeout, github.com unreachable
+    again). Local HEAD f2a79f5 preserved; retry next cycle when network returns.
+    (Push succeeded at cycle 18, so fork was in sync before this failure.)
+- verification re-pass this cycle (all intact):
+  - report_phase2.json: 9 hunted N>150, 0 records beaten, all rows verified
+  - motif_ga_results.json: 9 entries; motif_ga_confirm.json: 8 prey entries
+  - n150_baseline.json: 159 entries
+  - records_xyz_candidates/motif_ga_LJ291_anomaly.xyz revalidated via
+    validate.py independent pure-Python recompute: E = -1872.335299313,
+    min pair distance 1.025784 (valid stationary minimum; 0.031034 deeper
+    than the table's published energy — data-quality correction).
+- challenge #117 track 5 remains CLOSED: fronts A (0/9) + C (0/8) exhausted,
+  kill criteria met, negative result + LJ291 anomaly correction delivered.
