@@ -217,3 +217,26 @@
 - Exotic-only GA (anchor=0) on transition zone 231-260: stuck +27.45 —
   exotic motif families cannot reach the record funnel at these sizes;
   core_graft (record core + exotic surface) also stuck +27.45 on N=231.
+
+# Challenge #117 — Track 5 cycle 14 (2026-12-07 14:03): front-C confirm fixed + relaunched
+- stage: run               # phase 2: fronts A + C active; N=291 campaign relaunched
+- overrides:
+  - 2026-12-07: unattended automation run; killed 2 duplicate N=291 campaign
+    processes (spawned by double background launch last cycle), restarted
+    ONE clean campaign (motif_ga_291.log, seed 20261209, anchor 0.4).
+  - 2026-12-07: bug found+fixed in front_c_confirm.py: load_baseline()
+    returns INT keys but the skip check compared str(n) -> all prey skipped
+    silently. Fixed; confirm campaign relaunched on N=38,75 (2 prey sample).
+  - 2026-12-07: git push to fork gap-hunters SUCCEEDED (af8842e..2f1a924).
+- campaign status (motif_ga.log, completed): 0/4 records beaten on
+  N=161,200,231,260 — all converged onto records (gap 0.000000; N=231/260
+  transition zone also robust). Exotic-only GA (anchor=0) stuck +27.45 on
+  231; core_graft also +27.45 — exotic families cannot reach record funnel
+  at these sizes (kill-criterion signal for exotic sampling direction).
+- N=291 record-hunting campaign in background (record -1872.335299,
+  corrected from published -1872.304265 anomaly, gap 0.031034 >> 1e-6
+  margin — the only published N>150 energy inconsistent with its own
+  coordinates; independent validator confirmed).
+- front-C confirm (N=38,75) running in background -> motif_ga_confirm.json.
+- next cycle: collect both background campaigns -> if beaten, validate.py
+  independent recompute -> make_phase2_report.py refresh -> STATE update.
