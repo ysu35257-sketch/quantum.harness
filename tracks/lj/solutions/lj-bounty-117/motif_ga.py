@@ -157,16 +157,16 @@ def core_graft(record_x, rng, family, core_frac=0.7):
     return child
 
 
-def init_population(n, rng, record_x, anchor=0.4):
+def init_population(n, rng, record_x, anchor=0.4, pop=POP):
     """anchor=0 -> pure motif-family population (no record coordinates)."""
-    pop = []
+    members = []
     if record_x is not None and rng.random() < anchor:
-        pop.append(record_x.copy())
+        members.append(record_x.copy())
     builders = [lambda: mackay_fragment(n, rng),
                 lambda: lattice_seed(n, rng),
                 lambda: random_soft_sphere(n, rng),
                 lambda: deca_fragment(n, rng)]
-    while len(pop) < POP:
+    while len(members) < pop:
         r = rng.random()
         if r < 0.3:
             x = builders[0]()          # Mackay icosahedral family
@@ -176,14 +176,14 @@ def init_population(n, rng, record_x, anchor=0.4):
             x = builders[2]()          # random compact
         else:
             x = builders[3]()          # Marks decahedral family (exotic)
-        pop.append(x)
-    scored = [relax(x) for x in pop]
+        members.append(x)
+    scored = [relax(x) for x in members]
     return scored
 
 
 def ga_run(n, record_E, rng, gens=GENS, pop=POP, anchor=0.4):
     record_x = load_record_points(n)
-    scored = init_population(n, rng, record_x, anchor)
+    scored = init_population(n, rng, record_x, anchor, pop)
     scored.sort(key=lambda t: t[1])
     log(f"  N={n} init best E={scored[0][1]:.6f} (record {record_E:.6f})")
     for g in range(1, gens + 1):
@@ -218,11 +218,11 @@ def ga_run(n, record_E, rng, gens=GENS, pop=POP, anchor=0.4):
     return scored[0]
 
 
-def run_n(n, baseline, seed, anchor=0.4):
+def run_n(n, baseline, seed, anchor=0.4, gens=GENS, pop=POP):
     rng = np.random.default_rng(seed)
     record_E = baseline[n]["energy"]
     t0 = time.time()
-    best = ga_run(n, record_E, rng, anchor=anchor)
+    best = ga_run(n, record_E, rng, gens=gens, pop=pop, anchor=anchor)
     # BH relay on the GA winner
     x, E, hist = basin_hopping(n, seed + 777, steps=60, T=0.15,
                                 scale=0.35, seed_mode="mixed")
@@ -246,6 +246,8 @@ def main():
     ap.add_argument("--seed0", type=int, default=20261207)
     ap.add_argument("--anchor", type=float, default=0.4,
                     help="fraction of record-anchored seeds (0 = exotic only)")
+    ap.add_argument("--gens", type=int, default=GENS, help="GA generations")
+    ap.add_argument("--pop", type=int, default=POP, help="population size")
     args = ap.parse_args()
     prey = [int(p) for p in args.prey.split(",")]
     baseline = load_baseline()
@@ -272,7 +274,8 @@ def main():
                     beaten.append((n, done[key]))
                 continue
             log(f"=== N={n} GA seed {args.seed0 + s} anchor {args.anchor} ===")
-            entry = run_n(n, baseline, args.seed0 + s, anchor=args.anchor)
+            entry = run_n(n, baseline, args.seed0 + s, anchor=args.anchor,
+                         gens=args.gens, pop=args.pop)
             entry["anchor"] = round(args.anchor, 2)
             results.append(entry)
             with open(RESULTS, "w", encoding="utf-8") as fh:
