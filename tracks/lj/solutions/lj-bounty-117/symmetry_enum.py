@@ -148,11 +148,16 @@ def _fill_third_shell(n, order="vertex"):
     third, _ = _shell_sites(order=order)
     need = n - 55
     kept3 = []
+    base = np.vstack([core, np.array(kept2)])  # 55-atom structure so far
     for p in third[:120]:
         if len(kept3) >= need:
             break
-        if all(np.linalg.norm(p - q) >= 0.85 for q in kept3):
+        # check against EVERY existing atom (core + 2nd shell + kept3),
+        # not just kept3 — otherwise overlapping atoms -> NaN energy
+        if np.min(np.linalg.norm(base - p, axis=1)) >= 0.85 and \
+           all(np.linalg.norm(p - q) >= 0.85 for q in kept3):
             kept3.append(p)
+            base = np.vstack([base, p])
     if len(kept3) < need:  # last resort: compact random fill
         extra = random_soft_sphere(n - 55 - len(kept3),
                                    np.random.default_rng(1),
@@ -200,6 +205,9 @@ def run_prey(n):
     best_E, best_tag = None, None
     for tag, x0 in families_for(n):
         xr, Er = lbfgs_relax(x0, _E, _g, gtol=1e-9)
+        if not np.isfinite(Er):  # degenerate family (overlaps etc.) -> skip
+            log(f"  N={n} {tag:14s} E=INVALID (skipped)")
+            continue
         rows.append({"family": tag, "E": Er})
         if best_E is None or Er < best_E:
             best_E, best_tag = Er, tag

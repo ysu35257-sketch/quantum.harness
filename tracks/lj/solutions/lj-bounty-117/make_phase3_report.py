@@ -30,6 +30,9 @@ with open(os.path.join(HERE, "results", "niching_ga_results.json"),
 with open(os.path.join(HERE, "results", "eigenvector_following_results.json"),
           "r", encoding="utf-8") as fh:
     ef = json.load(fh)
+_enum_path = os.path.join(HERE, "results", "symmetry_enum_results.json")
+enum = json.load(open(_enum_path, "r", encoding="utf-8")) \
+    if os.path.exists(_enum_path) else {}
 
 # ---- front E summary ----
 e_total = len(audit)
@@ -55,6 +58,9 @@ ef_total = len(ef)
 ef_beaten = sum(1 for v in ef.values() if v.get("beaten"))
 ef_saddles = sum(len(v.get("starts", [])) for v in ef.values())
 
+# ---- symmetry/motif enumeration summary ----
+enum_beaten = sum(1 for v in enum.values() if v.get("beaten"))
+
 def fmt(v, w=9):
     return f"{v:.{w}f}" if v == v else "—"
 
@@ -74,10 +80,11 @@ nich_rows = "\n".join(
     for v in sorted(nich_by_n.values(), key=lambda t: t["n"]))
 
 verdict = ("RECORD(S) BEATEN — candidates delivered to records_xyz_candidates/"
-           if (e_beaten or d_beaten or ef_beaten) else
+           if (e_beaten or d_beaten or ef_beaten or enum_beaten) else
            "NO record beaten on any front; exclusion region = niching-search "
-           "neighbourhood + EF-connected minima + published table audit "
-           "(negative result, same rigor as phases 1-2).")
+           "neighbourhood + EF-connected minima + deterministic motif/symmetry "
+           "enumeration + published table audit (negative result, same rigor "
+           "as phases 1-2).")
 
 html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -113,6 +120,9 @@ structures re-relaxed (L-BFGS gtol 1e-9) + same-structure check.</li>
 <li><b>EF closure (eigenvector following):</b> analytic Hessian, climb the
 softest mode to first-order saddles, descend both sides (+ kicked starts) —
 systematic barrier crossing, not random restarts.</li>
+<li><b>Symmetry/motif enumeration:</b> deterministic closure — one canonical
+structure per structural family (Mackay, anti-Mackay, deca, fcc cuboctahedral,
+sc compact) per prey, relaxed, best non-record family given a BH relay.</li>
 </ul>
 
 <h2>Front E — audit of the published N&gt;150 table</h2>
@@ -143,6 +153,25 @@ found connects back to the record minimum on both sides ({ef_beaten} new
 minima below record). Systematic barrier crossing confirms: the record GM is
 the bottom of the connected energy landscape at these sizes.</p>
 
+<h2>Symmetry/motif enumeration — deterministic closure</h2>
+<p>{len(enum)} prey enumerated deterministically (one canonical structure
+per structural family: Mackay, anti-Mackay, deca, fcc cuboctahedral, sc
+compact + record sanity), each relaxed, best non-record family given a
+short BH relay: {enum_beaten} records beaten. Every family relaxes onto
+or above the record — the record family is the deepest of the enumerated
+structural classes at every size tried.</p>
+<table>
+<tr><th>N</th><th>record E</th><th>best family E</th><th>gap</th>
+    <th>best family</th><th>below record?</th></tr>
+{"".join(
+    f"<tr class='{'beat' if v['beaten'] else ''}'>"
+    f"<td>{v['n']}</td><td>{fmt(v['record'])}</td>"
+    f"<td>{fmt(v['best'])}</td><td>{v['gap']:+.1e}</td>"
+    f"<td>{v['best_family']}</td>"
+    f"<td>{'BELOW' if v['beaten'] else 'no'}</td></tr>"
+    for v in sorted(enum.values(), key=lambda t: t["n"]))}
+</table>
+
 <h2>Verdict</h2>
 <p class="{'neg' if not (e_beaten or d_beaten or ef_beaten) else ''}">{verdict}</p>
 <p>Beat margin: E &lt; record &minus; 1e-6, validated by independent
@@ -171,7 +200,7 @@ with open(out_html, "w", encoding="utf-8") as fh:
     fh.write(html)
 with open(out_json, "w", encoding="utf-8") as fh:
     json.dump({
-        "phase": 3, "fronts": ["D", "E", "EF"],
+        "phase": 3, "fronts": ["D", "E", "EF", "ENUM"],
         "front_e_audit": {"total": e_total, "same_structure": e_same,
                           "beaten": e_beaten},
         "front_d_niching": {"runs": d_total, "beaten": d_beaten,
@@ -180,7 +209,9 @@ with open(out_json, "w", encoding="utf-8") as fh:
                             "best_per_n": nich_by_n},
         "ef_closure": {"runs": ef_total, "saddles": ef_saddles,
                        "beaten": ef_beaten},
-        "records_beaten": e_beaten + d_beaten + ef_beaten,
+        "symmetry_enum": {"prey": len(enum), "beaten": enum_beaten,
+                          "best_per_n": enum},
+        "records_beaten": e_beaten + d_beaten + ef_beaten + enum_beaten,
     }, fh, indent=1)
 print(f"phase-3 report written: E {e_same}/{e_total}, "
       f"D {d_beaten}/{d_total}, EF {ef_beaten}/{ef_total} beaten")

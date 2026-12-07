@@ -513,6 +513,31 @@
 
 ---
 
+# Challenge #117 — Track 5 phase 3 cycle 5 (2026-12-08 04:00)
+
+- stage: run (phase 3, final closure)
+- Push SUCCEEDED this cycle (a338159..bb2314d, fork gap-hunters synced).
+- Process hygiene: TWO duplicate niching_ga.py processes (50108, 14136,
+  same --prey 103 104) found and killed; ONE clean resume launched
+  (task j815jb). Third python process (numerics_wu_driver) is unrelated —
+  left alone.
+- symmetry_enum NaN bug FIXED: third-shell candidates were only checked
+  against kept3, not the 55-atom core -> overlapping atoms -> NaN energy
+  (poisoned N=75 entry). Fix: check candidates against ALL existing atoms;
+  non-finite family energies now skipped instead of poisoning JSON.
+  Poisoned N=75 entry deleted; rerun launched (task 8ZM199, prey
+  75 76 77 98 102 103 104, resume-safe per N).
+- make_phase3_report.py EXTENDED: symmetry/motif enumeration section
+  (4th front) added — table + summary + verdict condition + JSON key.
+  Ready for final negative-result delivery once both background tasks
+  finish with 0 beats.
+- Fronts status: E complete (159/159 true minima, 0 beaten); EF complete
+  (16/16, 0 beaten); D at 12/16 runs (103 seed2 + 104 x2 in flight);
+  ENUM at 1/8 (38 done, no beat) + 7 rerunning after NaN fix.
+- Next: collect both background tasks -> if 0 beats:
+  make_phase3_report.py -> validate (nothing to validate if 0 beats)
+  -> commit + push -> phase 3 negative-result delivery -> stage done.
+
 # Challenge #117 — Track 5 phase 3 cycle 3 (2026-12-08 03:05)
 
 - Front D: 12/16 runs done (38,75,76,77,98,102 both seeds): 0 beaten,
