@@ -335,3 +335,19 @@
   GA population converges onto the published record — record basins are
   robust to motif recombination at every size tried. Negative result
   delivered with full rigor (report_phase2.html/json + exclusion tables).
+
+# Challenge #117 — Track 5 cycle 18 (2026-12-07 19:00): closure, fork fully synced
+- stage: done               # final cycle; nothing left to compute
+- overrides:
+  - 2026-12-07: unattended automation run; pending cycle-17 STATE.md commit
+    (79ed0e8) pushed successfully — fork gap-hunters now fully synced
+    (2d4466c..79ed0e8, branch challenge/lj-bounty-117). No new computation
+    needed: phase 2 exhausted at cycle 17 (fronts A 0/9, front C 0/8,
+    kill criteria met, report_phase2 delivered).
+- final verification re-pass this cycle: report_phase2.json parses
+  (9 hunted N>150, 0 beaten, all rows verified=true); motif_ga_results.json
+  (9 entries) + motif_ga_confirm.json (8 prey) present under
+  solutions/lj-bounty-117/results/; n150_baseline.json (159 entries);
+  records_xyz_candidates/motif_ga_LJ291_anomaly.xyz intact (291 atoms,
+  energy=-1872.335299313, validated data-quality correction).
+- challenge #117 track 5 CLOSED: no further cycles planned.
