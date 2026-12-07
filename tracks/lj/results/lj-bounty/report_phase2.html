@@ -36,7 +36,15 @@ swap, exotic surface graft (Mackay / fcc families); L-BFGS local search +
 <table>
 <tr><th>N</th><th>record E</th><th>GA best E</th><th>gap</th>
     <th>baseline verified</th><th>seed</th></tr>
-<tr class=''><td>291</td><td>-1872.335299313</td><td>-1872.335299313</td><td>-0.0000</td><td>yes</td><td>20261210</td></tr>
+<tr class=''><td>151</td><td>-899.181011000</td><td>-899.181011000</td><td>+0.0000</td><td>yes</td><td>20261207</td></tr>
+<tr class=''><td>161</td><td>-963.733556000</td><td>-963.733556000</td><td>+0.0000</td><td>yes</td><td>20261207</td></tr>
+<tr class=''><td>200</td><td>-1229.184776000</td><td>-1229.184776000</td><td>+0.0000</td><td>yes</td><td>20261207</td></tr>
+<tr class=''><td>231</td><td>-1445.811016000</td><td>-1445.811016000</td><td>+0.0000</td><td>yes</td><td>20261207</td></tr>
+<tr class=''><td>240</td><td>-1508.562918000</td><td>-1508.562918000</td><td>+0.0000</td><td>yes</td><td>20261211</td></tr>
+<tr class=''><td>250</td><td>-1579.794975000</td><td>-1579.794975000</td><td>+0.0000</td><td>yes</td><td>20261211</td></tr>
+<tr class=''><td>260</td><td>-1649.164496000</td><td>-1649.164496000</td><td>+0.0000</td><td>yes</td><td>20261207</td></tr>
+<tr class=''><td>291</td><td>-1872.335299313</td><td>-1872.335299000</td><td>+0.0000</td><td>yes</td><td>20261210</td></tr>
+<tr class=''><td>292</td><td>-1881.193243000</td><td>-1881.193243000</td><td>+0.0000</td><td>yes</td><td>20261211</td></tr>
 </table>
 
 <h2>Verdict</h2>
@@ -44,13 +52,35 @@ swap, exotic surface graft (Mackay / fcc families); L-BFGS local search +
 <p>Beat margin: E &lt; record &minus; 1e-6, validated by independent
 pure-Python double-precision recompute (validate.py).</p>
 
+<h2>Front C — kill-criterion confirmation on the 8 phase-1 prey</h2>
+<p>The motif-preserving GA was also run on the phase-1 deceptive sizes
+(38, 75, 76, 77, 98, 102, 103, 104) against the Doye records. Result:
+0/8 records beaten; 8/8
+GA runs converged exactly onto the record (gap &asymp; 0) — identical
+behaviour to record-seeded BH from phase 1. Per the kill criterion, front C
+shows no advantage over record-seeded basin hopping on these sizes and is
+contracted; its operators remain useful as the recombination engine of the
+N&gt;150 hunt above.</p>
+<table>
+<tr><th>N</th><th>record E</th><th>GA best E</th><th>gap</th>
+    <th>below record?</th></tr>
+<tr class=''><td>38</td><td>-173.928427000</td><td>-173.928426591</td><td>+0.000000</td><td>no</td></tr>
+<tr class=''><td>75</td><td>-397.492331000</td><td>-397.492330983</td><td>+0.000000</td><td>no</td></tr>
+<tr class=''><td>76</td><td>-402.894866000</td><td>-402.894866009</td><td>-0.000000</td><td>no</td></tr>
+<tr class=''><td>77</td><td>-409.083517000</td><td>-409.083517125</td><td>-0.000000</td><td>no</td></tr>
+<tr class=''><td>98</td><td>-543.665361000</td><td>-543.665360771</td><td>+0.000000</td><td>no</td></tr>
+<tr class=''><td>102</td><td>-569.363652000</td><td>-569.363652496</td><td>-0.000000</td><td>no</td></tr>
+<tr class=''><td>103</td><td>-575.766131000</td><td>-575.766130870</td><td>+0.000000</td><td>no</td></tr>
+<tr class=''><td>104</td><td>-582.086642000</td><td>-582.086642068</td><td>-0.000000</td><td>no</td></tr>
+</table>
+
 <h2>Highlight</h2>
 <p>Motif-preserving GA operators (cut-and-splice along radial shell order,
 surface-only mutation, shell swap, exotic graft) were implemented for the
 first time and run against externally-sourced N&gt;150 putative global
 minima. On Mackay-icosahedral sizes the record basin is a strong attractor:
 the GA population converges onto the record itself rather than below it.</p>
-<p><small>Generated 2026-12-07T15:00:31 ·
+<p><small>Generated 2026-12-07T17:45:25 ·
 phase-2 report · tracks/lj/results/lj-bounty/</small></p>
 </body>
 </html>

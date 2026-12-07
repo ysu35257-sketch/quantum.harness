@@ -8,20 +8,113 @@
  "baseline_verified": 158,
  "baseline_total": 159,
  "hunted": [
-  291
+  151,
+  161,
+  200,
+  231,
+  240,
+  250,
+  260,
+  291,
+  292
  ],
  "records_beaten": 0,
  "beaten": [],
  "rows": [
   {
+   "n": 151,
+   "record": -899.181011,
+   "ga_best": -899.181011,
+   "ga_gap": 0.0,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261207
+  },
+  {
+   "n": 161,
+   "record": -963.733556,
+   "ga_best": -963.733556,
+   "ga_gap": 0.0,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261207
+  },
+  {
+   "n": 200,
+   "record": -1229.184776,
+   "ga_best": -1229.184776,
+   "ga_gap": 0.0,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261207
+  },
+  {
+   "n": 231,
+   "record": -1445.811016,
+   "ga_best": -1445.811016,
+   "ga_gap": 0.0,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261207
+  },
+  {
+   "n": 240,
+   "record": -1508.562918,
+   "ga_best": -1508.562918,
+   "ga_gap": 0.0,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261211
+  },
+  {
+   "n": 250,
+   "record": -1579.794975,
+   "ga_best": -1579.794975,
+   "ga_gap": 0.0,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261211
+  },
+  {
+   "n": 260,
+   "record": -1649.164496,
+   "ga_best": -1649.164496,
+   "ga_gap": 0.0,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261207
+  },
+  {
    "n": 291,
    "record": -1872.335299313,
-   "ga_best": -1872.3352993131375,
-   "ga_gap": -1.375610736431554e-10,
+   "ga_best": -1872.335299,
+   "ga_gap": 3.1299987313104793e-07,
    "beaten": false,
    "verified": true,
    "hunted": true,
    "seed": 20261210
+  },
+  {
+   "n": 292,
+   "record": -1881.193243,
+   "ga_best": -1881.193243,
+   "ga_gap": 0.0,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261211
   }
- ]
+ ],
+ "front_c_confirm": {
+  "n": 8,
+  "beaten": 0,
+  "converged_onto_record": 8
+ }
 }

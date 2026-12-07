@@ -265,8 +265,10 @@ def main():
         with open(RESULTS, "r", encoding="utf-8") as fh:
             for e in json.load(fh):
                 done[(e["n"], e["seed"], e.get("anchor", 0.4))] = e
-    results = []
-    beaten = []
+    # resume: keep ALL previously completed entries (not just current prey)
+    results = list(done.values())
+    results.sort(key=lambda e: (e["n"], e["seed"]))
+    beaten = [ (e["n"], e) for e in results if e["beaten"] ]
     for n in prey:
         if n not in baseline:
             log(f"N={n} not in verified baseline, skipping")
@@ -276,9 +278,6 @@ def main():
             if key in done:
                 log(f"N={n} seed {args.seed0 + s} anchor {args.anchor} "
                     f"already done, skipping")
-                results.append(done[key])
-                if done[key]["beaten"]:
-                    beaten.append((n, done[key]))
                 continue
             log(f"=== N={n} GA seed {args.seed0 + s} anchor {args.anchor} ===")
             entry = run_n(n, baseline, args.seed0 + s, anchor=args.anchor,

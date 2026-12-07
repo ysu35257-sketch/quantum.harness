@@ -47,7 +47,7 @@ def load_record_points(n):
 
 M.load_record_points = load_record_points
 
-PREY = [38, 75]          # sample of the 8 phase-1 prey (override: time budget)
+PREY = [38, 75, 76, 77, 98, 102, 103, 104]  # all 8 phase-1 prey
 SEED = 20261207
 
 
@@ -57,15 +57,26 @@ def main():
     baseline = {k: (v if isinstance(v, dict) else {"energy": v})
                 for k, v in baseline.items()}
     results = []
+    if os.path.exists(M.RESULTS):
+        with open(M.RESULTS, "r", encoding="utf-8") as fh:
+            try:
+                results = json.load(fh)
+            except ValueError:
+                results = []
+    done = {(e["n"], e["seed"]) for e in results}
     for n in PREY:
         if n not in baseline:  # load_baseline() returns int keys
             M.log(f"N={n} not in Doye baseline, skipping")
             continue
+        if (n, SEED) in done:
+            M.log(f"N={n} seed {SEED} already done, skipping")
+            continue
         M.log(f"=== front-C confirm N={n} (Doye record) ===")
         entry = M.run_n(n, baseline, SEED)
+        entry["anchor"] = 0.4
         results.append(entry)
-    with open(M.RESULTS, "w", encoding="utf-8") as fh:
-        json.dump(results, fh, indent=1)
+        with open(M.RESULTS, "w", encoding="utf-8") as fh:
+            json.dump(results, fh, indent=1)
     M.log("front-C confirm done -> motif_ga_confirm.json")
 
 

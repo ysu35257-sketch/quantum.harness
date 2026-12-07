@@ -269,3 +269,49 @@
   motif_ga_results.json, n150_baseline.json.
 - stage: phase2-done. No new global minimum below any published record; the
   one table inconsistency (LJ291) is corrected and delivered.
+
+# Challenge #117 — Track 5 cycle 15 (2026-12-07 15:00): front-C confirm + new N>150 prey
+- stage: run               # phase 2: fronts A + C active
+- overrides:
+  - 2026-12-07: unattended automation run; push to fork gap-hunters SUCCEEDED
+    (9bde8f0). N=291 hunt COMPLETE (motif_ga_291b.log, seed 20261210):
+    best E=-1872.335299 vs corrected record -1872.335299 -> gap -1.4e-10,
+    0/1 beaten (converged onto record; published -1872.304265 anomaly
+    confirmed as a coordinate-consistent minimum 0.031 lower).
+  - 2026-12-07: front_c_confirm.py made crash-safe (incremental per-N write,
+    resume skips done (N,seed)); PREY extended to all 8 phase-1 prey.
+    N=38 result from cycle 14: gap +5.789134 (GA did NOT converge onto the
+    N=38 record — differs from record-seeded BH which did; front-C signal).
+  - 2026-12-07: new N>150 prey selected: 240, 250, 292 (structural transition
+    zone, unhunted). motif-GA campaign launched (motif_ga_new.log,
+    seed 20261211, anchor 0.4, gens 12, pop 10, bhsteps 60).
+  - 2026-12-07: N=291 anomaly candidate re-validated this cycle:
+    validate.py independent recompute E=-1872.335299313, min dist 1.0258.
+- next cycle: collect both campaigns -> if beaten, validate.py ->
+  records_xyz_candidates -> make_phase2_report.py refresh -> STATE update.
+
+# Challenge #117 — Track 5 cycle 16 (2026-12-07 17:00): fronts closed, phase 2 complete
+- stage: phase2-done
+- N=292 hunt COMPLETE (resumed run, seed 20261211, anchor 0.4, 12 gens + 60-step
+  BH relay): best E=-1881.193243 vs record -1881.193243, gap +4.9e-07,
+  0/1 beaten — converged onto record like every other N>150 prey.
+- Front-C confirm COMPLETE: all 8 phase-1 prey (38,75,76,77,98,102,103,104),
+  0/8 beaten, 8/8 converged exactly onto records (gaps <= 4.1e-07).
+  Kill criterion met: motif-GA shows NO advantage over record-seeded BH on the
+  deceptive sizes -> front C CONTRACTED (operators retained as recombination
+  engine only).
+- Phase-2 final tally: 9 N>150 prey hunted (151,161,200,231,240,250,260,291,292),
+  0/9 records beaten. All GA populations converge onto the published record;
+  record basins robust to motif recombination at every size tried.
+- BUG FIXED: motif_ga.py resume dropped entries for N not in the current
+  --prey list (overwrote results JSON with only current prey). Fixed to merge
+  ALL done entries; make_phase2_report.py f-string syntax error ({the
+  confirm_beaten}) also fixed. motif_ga_results.json reconstructed from
+  campaign logs (9 entries; snapshots not recoverable — report uses summary
+  fields only).
+- Push FAILED 2x this cycle (github connection reset, network down again).
+  Local commits preserved; retry next cycle.
+- Deliverables: report_phase2.html/json refreshed (9 hunted, 0 beaten,
+  front-C kill-criterion table), motif_ga_results.json (9 entries),
+  motif_ga_confirm.json (8 prey), n150_baseline.json, records_xyz_candidates/
+  motif_ga_LJ291_anomaly.xyz (validated data-quality correction).

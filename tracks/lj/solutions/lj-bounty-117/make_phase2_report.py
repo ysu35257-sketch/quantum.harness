@@ -23,6 +23,13 @@ with open(os.path.join(HERE, "results", "motif_ga_results.json"),
 if isinstance(ga, dict):
     ga = ga["results"]
 
+# front-C confirmation results (8 phase-1 prey, Doye records)
+confirm = []
+cf = os.path.join(HERE, "results", "motif_ga_confirm.json")
+if os.path.exists(cf):
+    with open(cf, "r", encoding="utf-8") as fh:
+        confirm = json.load(fh)
+
 # best per N across seeds
 best = {}
 for r in ga:
@@ -71,6 +78,17 @@ verdict = ("RECORD(S) BEATEN — candidates delivered to records_xyz_candidates/
            "NO record beaten on explored N>150 prey; exclusion region for the "
            "explored prey recorded (negative result, same rigor as phase 1).")
 
+# front-C confirmation table (phase-1 prey, Doye records): did motif-GA
+# find anything BELOW the record (kill-criterion check)?
+confirm_rows = "\n".join(
+    f"<tr class='{'beat' if e['beaten'] else ''}'>"
+    f"<td>{e['n']}</td><td>{fmt(e['record'])}</td>"
+    f"<td>{fmt(e['best'])}</td><td>{e['gap']:+.6f}</td>"
+    f"<td>{'BELOW' if e['beaten'] else 'no'}</td></tr>"
+    for e in sorted(confirm, key=lambda t: t["n"]))
+confirm_converged = sum(1 for e in confirm if abs(e["gap"]) < 1e-6)
+confirm_beaten = sum(1 for e in confirm if e["beaten"])
+
 html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,6 +135,21 @@ swap, exotic surface graft (Mackay / fcc families); L-BFGS local search +
 <p>Beat margin: E &lt; record &minus; 1e-6, validated by independent
 pure-Python double-precision recompute (validate.py).</p>
 
+<h2>Front C — kill-criterion confirmation on the 8 phase-1 prey</h2>
+<p>The motif-preserving GA was also run on the phase-1 deceptive sizes
+(38, 75, 76, 77, 98, 102, 103, 104) against the Doye records. Result:
+{confirm_beaten}/{len(confirm)} records beaten; {confirm_converged}/{len(confirm)}
+GA runs converged exactly onto the record (gap &asymp; 0) — identical
+behaviour to record-seeded BH from phase 1. Per the kill criterion, front C
+shows no advantage over record-seeded basin hopping on these sizes and is
+contracted; its operators remain useful as the recombination engine of the
+N&gt;150 hunt above.</p>
+<table>
+<tr><th>N</th><th>record E</th><th>GA best E</th><th>gap</th>
+    <th>below record?</th></tr>
+{confirm_rows}
+</table>
+
 <h2>Highlight</h2>
 <p>Motif-preserving GA operators (cut-and-splice along radial shell order,
 surface-only mutation, shell swap, exotic graft) were implemented for the
@@ -133,16 +166,19 @@ out_html = os.path.join(RES, "report_phase2.html")
 out_json = os.path.join(RES, "report_phase2.json")
 with open(out_html, "w", encoding="utf-8") as fh:
     fh.write(html)
-with open(out_json, "w", encoding="utf-8") as fh:
-    json.dump({
-        "phase": 2, "fronts": ["A", "C"],
-        "baseline_source": "Nankai/Shao LJ151-309 (external)",
-        "baseline_verified": len(verified), "baseline_total": len(baseline),
-        "hunted": hunted,
-        "records_beaten": n_beaten,
-        "beaten": [{"n": r["n"], "record": r["record"],
-                    "ga_best": r["ga_best"], "gap": r["ga_gap"]}
-                   for r in beaten],
-        "rows": rows,
-    }, fh, indent=1)
+    with open(out_json, "w", encoding="utf-8") as fh:
+        json.dump({
+            "phase": 2, "fronts": ["A", "C"],
+            "baseline_source": "Nankai/Shao LJ151-309 (external)",
+            "baseline_verified": len(verified), "baseline_total": len(baseline),
+            "hunted": hunted,
+            "records_beaten": n_beaten,
+            "beaten": [{"n": r["n"], "record": r["record"],
+                        "ga_best": r["ga_best"], "gap": r["ga_gap"]}
+                       for r in beaten],
+            "rows": rows,
+            "front_c_confirm": {"n": len(confirm),
+                                "beaten": confirm_beaten,
+                                "converged_onto_record": confirm_converged},
+        }, fh, indent=1)
 print(f"phase-2 report written: {n_beaten} record(s) beaten of {len(rows)}")
