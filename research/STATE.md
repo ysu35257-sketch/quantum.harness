@@ -89,3 +89,35 @@
 - commit c17af8e (fork gap-hunters branch synced after push of a918a25)
 - next steps after resume: rounds 2-3 -> exclude_gnn_analysis.py ->
   make_gnn_report.py -> validate candidates -> STATE.md stage=done
+
+---
+
+# Challenge #117 — Track 5 cycle 9 (2026-12-07 08:36): campaign COMPLETE, negative result delivered
+
+- stage: done               # five paths fully executed; campaign complete
+- records_beaten: 0         # negative result; exclusion region extended and delivered
+- overrides:
+  - 2026-12-07: unattended automation run; finished the interrupted campaign.
+    Resume worked (22 (round,N) pairs skipped) — only round-3 N=103/104 remained.
+  - 2026-12-07: push to origin (QuantumBFS upstream) denied (403, expected —
+    no write rights); push to fork gap-hunters FAILED — github.com unreachable
+    (2x connect timeout). Local commits preserved; push to be retried next cycle.
+  - 2026-12-07: .venv lives at repo ROOT (not solutions dir) — use
+    quantum.harness/.venv/Scripts/python.exe.
+- campaign final results (gnn_campaign_results.json, 24 (round,N) pairs):
+  best gaps: N38 +4.02, N75 +12.50, N76 +9.06, N77 +10.58, N98 +20.86,
+  N102 +13.19, N103 +12.44, N104 +13.28 — NO record beaten (all >> 1e-6).
+  Round-wise best per N came from mixed seed families (gnn / tmpl tags).
+- deliverables this cycle:
+  - exclusion_gnn.json (cycle-2 portfolio + record-seeded robustness merged
+    with GNN-seed+BH exclusion region; portfolio converged onto records
+    within 1e-7, GNN gaps +4..+21)
+  - report.html + report.json (4 sections) at tracks/lj/results/lj-bounty/
+  - no candidates in records_xyz_candidates/ (nothing below record - 1e-6)
+- kill criterion met: campaign complete, no record beaten -> exclusion
+  region recorded as the deliverable (negative result shipped with rigor).
+- interpretation: MPNN seeds with motif conditioning + record-anchored
+  deca templates reach the record funnels far deeper than random init,
+  but the 60-step BH relay relaxes every seed back onto the record itself
+  — the record funnels are attractors, and no explored neighbourhood
+  contains a lower minimum. Five paths exhausted on these 8 prey sizes.

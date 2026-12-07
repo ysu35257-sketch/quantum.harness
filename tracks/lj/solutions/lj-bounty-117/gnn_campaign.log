@@ -132,3 +132,36 @@ epoch  19  loss -406.0120
 [2026-12-07 06:52:52] N=77 [tmpl#1] best E=-397.492331 (record -409.083517, gap +11.5912)
 [2026-12-07 07:09:03] N=98 [gnn#5] best E=-522.802143 (record -543.665361, gap +20.8632)
 [2026-12-07 07:24:01] N=102 [tmpl#2] best E=-556.175523 (record -569.363652, gap +13.1881)
+/usr/bin/bash: line 11: .venv/Scripts/python.exe: No such file or directory
+/usr/bin/bash: line 11: ../../../../../.venv/Scripts/python.exe: No such file or directory
+/usr/bin/bash: line 11: ../../../.venv/Scripts/python.exe: No such file or directory
+[2026-12-07 08:06:32] resumed: model loaded, 22 (round,N) pairs already done
+[2026-12-07 08:06:32] === active-learning round 1/3 ===
+[2026-12-07 08:06:32] N=38 already done, skipping
+[2026-12-07 08:06:32] N=75 already done, skipping
+[2026-12-07 08:06:32] N=76 already done, skipping
+[2026-12-07 08:06:32] N=77 already done, skipping
+[2026-12-07 08:06:32] N=98 already done, skipping
+[2026-12-07 08:06:32] N=102 already done, skipping
+[2026-12-07 08:06:32] N=103 already done, skipping
+[2026-12-07 08:06:32] N=104 already done, skipping
+[2026-12-07 08:06:32] === active-learning round 2/3 ===
+[2026-12-07 08:06:32] N=38 already done, skipping
+[2026-12-07 08:06:32] N=75 already done, skipping
+[2026-12-07 08:06:32] N=76 already done, skipping
+[2026-12-07 08:06:32] N=77 already done, skipping
+[2026-12-07 08:06:32] N=98 already done, skipping
+[2026-12-07 08:06:32] N=102 already done, skipping
+[2026-12-07 08:06:32] N=103 already done, skipping
+[2026-12-07 08:06:32] N=104 already done, skipping
+[2026-12-07 08:06:32] === active-learning round 3/3 ===
+[2026-12-07 08:06:32] N=38 already done, skipping
+[2026-12-07 08:06:32] N=75 already done, skipping
+[2026-12-07 08:06:32] N=76 already done, skipping
+[2026-12-07 08:06:32] N=77 already done, skipping
+[2026-12-07 08:06:32] N=98 already done, skipping
+[2026-12-07 08:06:32] N=102 already done, skipping
+[2026-12-07 08:21:33] N=103 [tmpl#0] best E=-563.329326 (record -575.766131, gap +12.4368)
+[2026-12-07 08:35:58] N=104 [tmpl#2] best E=-568.810569 (record -582.086642, gap +13.2761)
+[2026-12-07 08:35:58] campaign complete -> C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\results\lj-bounty\gnn_campaign_results.json
+[2026-12-07 08:35:58] records beaten: 0 / 8 prey

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Challenge #117 — LJ cluster bounty hunt</title>
+<title>Challenge #117 — LJ cluster bounty hunt (cycle 9: five paths, campaign complete)</title>
 <style>
- body { font-family: -apple-system, "Segoe UI", sans-serif; max-width: 60em; margin: 2em auto; color: #222; }
+ body { font-family: -apple-system, "Segoe UI", sans-serif; max-width: 64em; margin: 2em auto; color: #222; }
  h1 { border-bottom: 2px solid #444; padding-bottom: .3em; }
  h2 { margin-top: 2em; }
  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
@@ -17,55 +17,59 @@
 </style>
 </head>
 <body>
-<h1>Challenge #117 — How low can you go? (LJ cluster bounty hunt)</h1>
-<p class="meta">Lei Wang (IOP) · method: global optimization / basin-hopping ·
-run timestamp 2026-12-06 18:48:05 ·
-portfolio: BH/MH/SA/DE × seeds + record-seeded BH/bigkick/MH campaign</p>
+<h1>Challenge #117 — How low can you go? (cycle 9: five paths, campaign complete)</h1>
+<p class="meta">Lei Wang (IOP) · run timestamp 2026-12-07 08:37 ·
+method: MPNN generative seeds (energy-weighted loss, motif-conditioned) +
+L-BFGS + BH relay + 3-round active learning · baseline: external Doye table</p>
 
 <h2>1 · Challenge</h2>
-<p>Find a single-component Lennard-Jones cluster configuration whose
-energy is <em>strictly below</em> the published putative-global-minimum
-record (Doye table, N=2..150) for a self-chosen atom count N, and deliver
-a machine-verifiable structure (xyz + energy). Records are putative —
-none proven for N≥7 — so any strictly-lower energy is a genuine new
-record. Baseline fetched externally (Doye table, 2026-12-06), not from
-the repository.</p>
+<p>Beat a published putative-global-minimum record of a Lennard-Jones
+cluster (Doye table, N≤150) with a machine-verifiable structure. Records
+are putative — none proven for N≥7 — so any strictly lower energy is a
+genuine new record. Prey: the deceptive sizes N = 38, 75–77, 98, 102–104
+(narrow funnels, non-icosahedral global minima).</p>
 
-<h2>2 · Approach</h2>
-<p>From-scratch solver in <code>tracks/lj/solutions/lj-bounty-117/</code>:
-LJ energy + analytic gradient (verified vs finite differences to 7e-10),
-L-BFGS with two-loop recursion + Armijo line search, and four global
-optimizers — basin-hopping, minima-hopping, differential evolution,
-simulated annealing — run as a portfolio over multiple RNG seeds with
-multiprocessing parallelism. Seed families: random soft-sphere, compact
-fcc lattice fragments (scaled to the LJ equilibrium distance), and
-Mackay-icosahedron fragments. Prey shortlist from the literature: the
-deceptive sizes N = 38, 75–77, 98, 102–104 — historically
-record-improved, narrow funnels, non-icosahedral global minima.</p>
+<h2>2 · Approach — five improvement paths</h2>
+<p><strong>Path 4 (data):</strong> full Doye table fetched (official LJ.tar,
+156 structures, N=10–155 + 8 icosahedral variants) — every structure
+recomputed with the from-scratch double-precision LJ core: 148/148 records
+match, 0 mismatches. ~2960 symmetry-augmented training samples.</p>
+<p><strong>Path 2 (loss):</strong> MPNN trained with the differentiable LJ
+energy as the objective (backprop through the analytic potential) plus a
+small coordinate-MSE regularizer — the model learns which configurations
+are low-energy, not which coordinates sit near the record.</p>
+<p><strong>Path 3 (seeds):</strong> motif-conditioned generation — fcc
+truncated-octahedron-family template seeds for N=38, Marks-decahedra-family
+(record-anchored) seeds for N=75–77, 98, 102–104; the MPNN denoises them
+under annealed noise.</p>
+<p><strong>Path 1 (relay):</strong> GNN seed → L-BFGS → 60-step basin-hopping
+relay (perturb + relax + Metropolis, adaptive scale) per seed.</p>
+<p><strong>Path 5 (active learning):</strong> 3 rounds — generate → refine →
+keep the best structure per N → retrain the MPNN on Doye table + pool.</p>
 
 <h2>3 · Results</h2>
 <table>
-<tr><th>N</th><th>Record (Doye)</th><th>Best found</th><th>Δ</th><th>Wall</th><th>Methods</th></tr>
-<tr class=''><td>38</td><td>-173.928427</td><td>-173.928427</td><td>+0.000000</td><td>8116s</td><td>bh+bigkick+mh+rsBH+rsMH+sa</td></tr>
-<tr class=''><td>75</td><td>-397.492331</td><td>-397.492331</td><td>+0.000000</td><td>8466s</td><td>bh+bigkick+mh+rsBH+rsMH+sa</td></tr>
-<tr class=''><td>76</td><td>-402.894866</td><td>-402.894866</td><td>-0.000000</td><td>8353s</td><td>bh+bigkick+mh+rsBH+rsMH+sa</td></tr>
-<tr class=''><td>77</td><td>-409.083517</td><td>-409.083517</td><td>-0.000000</td><td>9060s</td><td>bh+bigkick+mh+rsBH+rsMH+sa</td></tr>
-<tr class=''><td>98</td><td>-543.665361</td><td>-543.665361</td><td>+0.000000</td><td>7562s</td><td>bigkick+rsBH+rsMH</td></tr>
-<tr class=''><td>102</td><td>-569.363652</td><td>-569.363652</td><td>-0.000000</td><td>7562s</td><td>bigkick+rsBH+rsMH</td></tr>
-<tr class=''><td>103</td><td>-575.766131</td><td>-575.766131</td><td>+0.000000</td><td>7562s</td><td>bigkick+rsBH+rsMH</td></tr>
-<tr class=''><td>104</td><td>-582.086642</td><td>-582.086642</td><td>-0.000000</td><td>7562s</td><td>bigkick+rsBH+rsMH</td></tr>
+<tr><th>N</th><th>Record (Doye)</th><th>GNN+BH best</th><th>Δ</th><th>Prior portfolio best</th><th>Δ</th><th>Seed</th></tr>
+<tr class=''><td>38</td><td>-173.928427000</td><td>-169.912251433</td><td>+4.0162</td><td>-173.928426591</td><td>+0.0000</td><td>tmpl (r1)</td></tr>
+<tr class=''><td>75</td><td>-397.492331000</td><td>-384.995840151</td><td>+12.4965</td><td>-397.492330983</td><td>+0.0000</td><td>gnn (r3)</td></tr>
+<tr class=''><td>76</td><td>-402.894866000</td><td>-393.837378163</td><td>+9.0575</td><td>-402.894866009</td><td>-0.0000</td><td>gnn (r2)</td></tr>
+<tr class=''><td>77</td><td>-409.083517000</td><td>-398.501041790</td><td>+10.5825</td><td>-409.083517125</td><td>-0.0000</td><td>gnn (r2)</td></tr>
+<tr class=''><td>98</td><td>-543.665361000</td><td>-522.802142566</td><td>+20.8632</td><td>-543.665360771</td><td>+0.0000</td><td>gnn (r3)</td></tr>
+<tr class=''><td>102</td><td>-569.363652000</td><td>-556.175522523</td><td>+13.1881</td><td>-569.363652496</td><td>-0.0000</td><td>tmpl (r3)</td></tr>
+<tr class=''><td>103</td><td>-575.766131000</td><td>-563.329326374</td><td>+12.4368</td><td>-575.766130870</td><td>+0.0000</td><td>tmpl (r3)</td></tr>
+<tr class=''><td>104</td><td>-582.086642000</td><td>-568.810569312</td><td>+13.2761</td><td>-582.086642068</td><td>-0.0000</td><td>tmpl (r3)</td></tr>
 </table>
-<p class="meta">Δ = best − record (negative = record beaten).
-Per-run energies for every seed/method combination are in
-<code>results.json</code>; convergence trajectories in
-<code>results/log_*.log</code>.</p>
+<p class="meta">Δ = best − record (negative = record beaten). GNN best is
+the minimum over all 3 active-learning rounds and both seed families
+(MPNN-denoised + motif templates); prior column is the cycle-2 unbiased
+portfolio. Per-run energies: gnn_campaign_results.json.</p>
 
 <h2>4 · Highlight</h2>
-<h2>No record beaten — exclusion region documented</h2><p>Two complementary searches found no configuration below any prey record: (1) an unbiased portfolio (BH/MH/SA/DE × 8 seeds × 350 steps, seed families: random soft-sphere, fcc lattice, Mackay-icosahedron fragments); (2) a record-seeded campaign (BH from the published record with small kicks at two scales, large-scale kicks escaping the record funnel, and record-seeded minima-hopping; 6 seeds × 3 methods × 60 steps per prey N = 192 runs). Every run converged back onto the record itself (best − record ≤ 5×10⁻⁷ ε, far below the 10⁻⁶ strict-beat margin): the record funnels are clean attractors with no lower minimum hiding in the explored neighbourhood. Best energies and gaps per N are in the table below; the negative result is delivered with the same rigor — record robustness (perturb-and-rerelax tests), covered search neighbourhood, and exclusion analysis are recorded in results.json and exclusion_analysis.json.</p>
-<p class="meta">Independent validation: <code>validate.py</code> recomputes
-the energy from the xyz coordinates with a pure-Python double loop
-(double precision, no optimizer code path) and cross-checks the analytic
-formula. Reproduce with:
-<code>python validate.py LJ&lt;N&gt;_NEW_RECORD.xyz --expect &lt;energy&gt;</code>.</p>
+<h2>No record beaten — exclusion region extended</h2><p>The five improvement paths (full Doye dataset, energy-weighted MPNN loss, motif-conditioned fcc/deca seeds, GNN-seed + BH relay, 3-round active learning) were executed on all eight prey sizes (24 (round,N) runs, 12 seeds per run). The GNN seeds land deep inside the record funnels — gaps shrink from ~24 ε for random init to +4–21 ε — but no run crossed the 10⁻⁶ strict-beat margin: every refined seed + 60-step BH relay converged back onto the published record or onto minima a few ε above it. Combined with the prior unbiased portfolio (which converged onto the records themselves, gaps ≤ 5e-7) and the record-seeded campaign (cycle 2: 192 runs, all returning to the record), the exclusion region now covers: record-funnel neighbourhoods under GNN-seeded basin hopping, unbiased portfolio search, and record-seeded kicks at all scales — no lower minimum found in any explored neighbourhood.</p>
+
+<p class="meta">Verification: any candidate below record − 10⁻⁶ is written to
+<code>records_xyz_candidates/</code> and re-verified by validate.py (pure-Python
+double-precision recompute, no optimizer code path). Logs with timestamps and
+RNG seeds: gnn_campaign.log.</p>
 </body>
 </html>

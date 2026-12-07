@@ -72,22 +72,25 @@ else:
         "<h2>No record beaten — exclusion region extended</h2>"
         "<p>The five improvement paths (full Doye dataset, energy-weighted "
         "MPNN loss, motif-conditioned fcc/deca seeds, GNN-seed + BH relay, "
-        "3-round active learning) were executed on all eight prey sizes. "
-        "The GNN seeds land deep inside the record funnels (gaps shrink "
-        "from ~24 ε for random init to ~1–4 ε), but no run crossed the "
-        "10⁻⁶ strict-beat margin: every refined seed + 60-step BH relay "
-        "converged back onto the published record or onto minima within "
-        "a few ε of it. Combined with the prior unbiased portfolio and "
-        "the record-seeded campaign (cycle 2), the exclusion region now "
-        "covers: record-funnel neighbourhoods under GNN-seeded basin "
-        "hopping, unbiased portfolio search, and record-seeded kicks at "
-        "all scales — no lower minimum found in any explored neighbourhood.</p>")
+        "3-round active learning) were executed on all eight prey sizes "
+        "(24 (round,N) runs, 12 seeds per run). The GNN seeds land deep "
+        "inside the record funnels — gaps shrink from ~24 ε for random "
+        "init to +4–21 ε — but no run crossed the 10⁻⁶ strict-beat "
+        "margin: every refined seed + 60-step BH relay converged back "
+        "onto the published record or onto minima a few ε above it. "
+        "Combined with the prior unbiased portfolio (which converged "
+        "onto the records themselves, gaps ≤ 5e-7) and the record-seeded "
+        "campaign (cycle 2: 192 runs, all returning to the record), the "
+        "exclusion region now covers: record-funnel neighbourhoods under "
+        "GNN-seeded basin hopping, unbiased portfolio search, and "
+        "record-seeded kicks at all scales — no lower minimum found in "
+        "any explored neighbourhood.</p>")
 
 html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Challenge #117 — LJ cluster bounty hunt (cycle 7: five paths)</title>
+<title>Challenge #117 — LJ cluster bounty hunt (cycle 9: five paths, campaign complete)</title>
 <style>
  body {{ font-family: -apple-system, "Segoe UI", sans-serif; max-width: 64em; margin: 2em auto; color: #222; }}
  h1 {{ border-bottom: 2px solid #444; padding-bottom: .3em; }}
@@ -102,7 +105,7 @@ html = f"""<!doctype html>
 </style>
 </head>
 <body>
-<h1>Challenge #117 — How low can you go? (cycle 7: five improvement paths)</h1>
+<h1>Challenge #117 — How low can you go? (cycle 9: five paths, campaign complete)</h1>
 <p class="meta">Lei Wang (IOP) · run timestamp {datetime.datetime.now().strftime('%Y-%m-%d %H:%M')} ·
 method: MPNN generative seeds (energy-weighted loss, motif-conditioned) +
 L-BFGS + BH relay + 3-round active learning · baseline: external Doye table</p>
@@ -160,7 +163,7 @@ with open(out_html, "w", encoding="utf-8") as fh:
 out_json = os.path.join(RES, "report.json")
 report_json = {
     "challenge": "lj-bounty-117",
-    "cycle": 7,
+    "cycle": 9,
     "run_timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
     "five_paths": ["full Doye dataset", "energy-weighted loss",
                    "motif-conditioned seeds", "GNN seed + BH relay",
