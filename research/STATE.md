@@ -240,3 +240,12 @@
 - front-C confirm (N=38,75) running in background -> motif_ga_confirm.json.
 - next cycle: collect both background campaigns -> if beaten, validate.py
   independent recompute -> make_phase2_report.py refresh -> STATE update.
+- cycle 14 follow-up (14:03-14:11): front_c_confirm.py had THREE wrapper bugs
+  (all fixed): (1) skip check compared str(n) vs int-keyed baseline, (2)
+  doye_records.json values are plain floats not {"energy":...} dicts,
+  (3) records_xyz atom label is "Ar" not "LJ" + pts must be np.array.
+  Smoke-tested loading path, relaunched: N=38 GA running (gen 8, gap +6.44
+  early), N=75 next. N=291 campaign healthy since 14:07:26 (single process;
+  venv python.exe = parent+child redirector pair, NOT duplicates — earlier
+  "duplicate kills" actually killed live campaigns; process hygiene lesson
+  corrected). Push c088ba2 synced.
