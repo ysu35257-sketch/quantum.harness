@@ -169,3 +169,30 @@ def mackay_fragment(n, rng):
             break
         extra[close] += 0.3 * rng.normal(size=(close.sum(), 3))
     return np.vstack([out, extra])
+
+
+def deca_fragment(n, rng):
+    """Crude Marks-decahedral seed: stacked pentagonal rings about a 5-fold
+    axis (decahedral motif family). Only a seed — L-BFGS relaxes afterwards.
+
+    Used as an exotic family source for the motif-preserving GA on sizes
+    where decahedra compete with Mackay icosahedra (N ~ 200-300).
+    """
+    pts = [[0.0, 0.0, 0.0]]
+    # apices along the 5-fold axis
+    for s in (-1.0, 1.0):
+        pts.append([0.0, 0.0, s * 1.0])
+    k = 1
+    while len(pts) < n:
+        h = 0.9 * k
+        r = 0.62 * k
+        for a in np.linspace(0, 2 * np.pi, 5, endpoint=False):
+            pts.append([r * np.cos(a), r * np.sin(a), h])
+        if len(pts) < n:
+            for a in np.linspace(0, 2 * np.pi, 5, endpoint=False):
+                pts.append([r * np.cos(a), r * np.sin(a), -h])
+        k += 1
+    pts = np.array(pts[:n])
+    # jitter to break exact degeneracies (L-BFGS handles symmetry breaking)
+    pts = pts + rng.normal(0, 0.02, pts.shape)
+    return pts

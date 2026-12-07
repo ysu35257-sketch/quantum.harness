@@ -39,7 +39,7 @@ sys.path.insert(0, HERE)
 from ljcore import lj_energy_grad, lbfgs_relax  # noqa: E402
 from optimizers import basin_hopping  # noqa: E402
 from structures import (  # noqa: E402
-    lattice_seed, mackay_fragment, random_soft_sphere)
+    deca_fragment, lattice_seed, mackay_fragment, random_soft_sphere)
 
 BASELINE = os.path.join(REPO, ".knowledge", "lj-clusters", "n150_baseline.json")
 RAW = os.path.join(REPO, ".knowledge", "lj-clusters", "n150_raw",
@@ -125,64 +125,87 @@ def shell_swap(a, b, rng):
 
 
 def exotic_graft(x, rng, family):
-    """Replace outer atoms with surface sites from another motif family."""
+    """Replace outer atoms with surface atoms from another motif family."""
     n = len(x)
     order, _ = shells(x)
     k = int(n * 0.7)
     core = x[order[:k]]
-    if family == "mackay":
-        surf = mackay_fragment(n, rng)
-    else:
-        surf = lattice_seed(n, rng)
+    fam = {"mackay": mackay_fragment, "fcc": lattice_seed,
+           "deca": deca_fragment}
+    surf = fam[["mackay", "fcc", "deca"][family % 3]](n, rng)
     o, _ = shells(surf)
     child = np.vstack([core, surf[o[k:]]])
     return child
 
 
-def init_population(n, rng, baseline, record_x):
+def core_graft(record_x, rng, family, core_frac=0.7):
+    """Record's deep shells as immutable core + exotic surface atoms.
+
+    The middle path between anchor=0 (exotics can't reach the record funnel)
+    and anchor=0.4 (population collapses onto the record): keep the record's
+    structural core, explore surface motif space from other families.
+    """
+    n = len(record_x)
+    order, _ = shells(record_x)
+    k = int(n * core_frac)
+    core = record_x[order[:k]]
+    fam = {"mackay": mackay_fragment, "fcc": lattice_seed,
+           "deca": deca_fragment}
+    surf = fam[["mackay", "fcc", "deca"][family % 3]](n, rng)
+    o, _ = shells(surf)
+    child = np.vstack([core, surf[o[k:]]])
+    return child
+
+
+def init_population(n, rng, record_x, anchor=0.4):
+    """anchor=0 -> pure motif-family population (no record coordinates)."""
     pop = []
-    if record_x is not None:
+    if record_x is not None and rng.random() < anchor:
         pop.append(record_x.copy())
     builders = [lambda: mackay_fragment(n, rng),
                 lambda: lattice_seed(n, rng),
-                lambda: random_soft_sphere(n, rng)]
+                lambda: random_soft_sphere(n, rng),
+                lambda: deca_fragment(n, rng)]
     while len(pop) < POP:
         r = rng.random()
-        if r < 0.4 and record_x is not None:
-            x = record_x + rng.normal(0, 0.05, record_x.shape)
-        elif r < 0.7:
-            x = builders[0]()
-        elif r < 0.9:
-            x = builders[1]()
+        if r < 0.3:
+            x = builders[0]()          # Mackay icosahedral family
+        elif r < 0.55:
+            x = builders[1]()          # fcc lattice family
+        elif r < 0.75:
+            x = builders[2]()          # random compact
         else:
-            x = builders[2]()
+            x = builders[3]()          # Marks decahedral family (exotic)
         pop.append(x)
     scored = [relax(x) for x in pop]
     return scored
 
 
-def ga_run(n, record_E, rng, gens=GENS, pop=POP):
+def ga_run(n, record_E, rng, gens=GENS, pop=POP, anchor=0.4):
     record_x = load_record_points(n)
-    scored = init_population(n, rng, None, record_x)
+    scored = init_population(n, rng, record_x, anchor)
     scored.sort(key=lambda t: t[1])
     log(f"  N={n} init best E={scored[0][1]:.6f} (record {record_E:.6f})")
     for g in range(1, gens + 1):
         children = []
         for _ in range(pop):
             op = rng.random()
-            if op < 0.45:
+            if op < 0.40:
                 i, j = rng.choice(len(scored), 2, replace=False)
                 child = shell_cut_splice(scored[i][0], scored[j][0], rng, n)
-            elif op < 0.75:
+            elif op < 0.65:
                 i = rng.integers(0, len(scored))
                 child = surface_mutate(scored[i][0], rng)
-            elif op < 0.9:
+            elif op < 0.80:
                 i, j = rng.choice(len(scored), 2, replace=False)
                 child = shell_swap(scored[i][0], scored[j][0], rng)
-            else:
+            elif op < 0.92:
                 i = rng.integers(0, len(scored))
-                fam = rng.integers(0, 2)
+                fam = rng.integers(0, 3)
                 child = exotic_graft(scored[i][0], rng, fam)
+            else:
+                fam = rng.integers(0, 3)
+                child = core_graft(record_x, rng, fam)
             children.append(relax(child))
         merged = scored + children
         merged.sort(key=lambda t: t[1])
@@ -195,11 +218,11 @@ def ga_run(n, record_E, rng, gens=GENS, pop=POP):
     return scored[0]
 
 
-def run_n(n, baseline, seed):
+def run_n(n, baseline, seed, anchor=0.4):
     rng = np.random.default_rng(seed)
     record_E = baseline[n]["energy"]
     t0 = time.time()
-    best = ga_run(n, record_E, rng)
+    best = ga_run(n, record_E, rng, anchor=anchor)
     # BH relay on the GA winner
     x, E, hist = basin_hopping(n, seed + 777, steps=60, T=0.15,
                                 scale=0.35, seed_mode="mixed")
@@ -221,6 +244,8 @@ def main():
                     help="comma-separated N values")
     ap.add_argument("--seeds", type=int, default=2, help="GA runs per N")
     ap.add_argument("--seed0", type=int, default=20261207)
+    ap.add_argument("--anchor", type=float, default=0.4,
+                    help="fraction of record-anchored seeds (0 = exotic only)")
     args = ap.parse_args()
     prey = [int(p) for p in args.prey.split(",")]
     baseline = load_baseline()
@@ -230,7 +255,7 @@ def main():
     if os.path.exists(RESULTS):
         with open(RESULTS, "r", encoding="utf-8") as fh:
             for e in json.load(fh):
-                done[(e["n"], e["seed"])] = e
+                done[(e["n"], e["seed"], e.get("anchor", 0.4))] = e
     results = []
     beaten = []
     for n in prey:
@@ -238,15 +263,17 @@ def main():
             log(f"N={n} not in verified baseline, skipping")
             continue
         for s in range(args.seeds):
-            key = (n, args.seed0 + s)
+            key = (n, args.seed0 + s, round(args.anchor, 2))
             if key in done:
-                log(f"N={n} seed {args.seed0 + s} already done, skipping")
+                log(f"N={n} seed {args.seed0 + s} anchor {args.anchor} "
+                    f"already done, skipping")
                 results.append(done[key])
                 if done[key]["beaten"]:
                     beaten.append((n, done[key]))
                 continue
-            log(f"=== N={n} GA seed {args.seed0 + s} ===")
-            entry = run_n(n, baseline, args.seed0 + s)
+            log(f"=== N={n} GA seed {args.seed0 + s} anchor {args.anchor} ===")
+            entry = run_n(n, baseline, args.seed0 + s, anchor=args.anchor)
+            entry["anchor"] = round(args.anchor, 2)
             results.append(entry)
             with open(RESULTS, "w", encoding="utf-8") as fh:
                 json.dump(results, fh, indent=1)

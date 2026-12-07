@@ -181,3 +181,22 @@
 - Campaign running: prey 161,200,231,260 x 1 seed (structural transition
   zone 231-260 = lowest record certainty per literature). Log: motif_ga.log.
 - Committed c1db42d, pushed to gap-hunters.
+
+# Challenge #117 — Track 5 phase 2 cycle 13 (2026-12-07 12:00): campaign in flight
+- stage: run               # motif-GA campaign on N>150 prey (fronts A+C)
+- overrides:
+  - 2026-12-07: unattended automation run; push to gap-hunters FAILED again
+    (github.com unreachable, 4th consecutive cycle) — local commits preserved
+    (989cabf), retry next cycle.
+  - 2026-12-07: campaign progress (motif_ga.log, seed 20261207, prey
+    161,200,231,260): N=161 final gap -4.9e-7 (converged onto record),
+    N=200 final gap +0.000000 (converged onto record) — both Mackay
+    icosahedral sizes, record basin robust as expected. N=231 (transition
+    zone) in progress; N=260 pending. No candidate below record - 1e-6 yet.
+  - 2026-12-07: make_phase2_report.py written (merges motif_ga_results.json
+    with n150_baseline.json -> report_phase2.html/json). Run after campaign
+    finishes all 4 prey.
+- next steps: campaign completes (~13:20) -> make_phase2_report.py ->
+  validate any candidate in records_xyz_candidates/ with validate.py ->
+  front-C confirmation run on the 8 phase-1 prey (kill-criterion check) ->
+  commit + push + memory.
