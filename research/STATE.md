@@ -409,3 +409,19 @@
   running in background.
 - push: SUCCEEDED this cycle (23b1244) — github.com reachable again;
   cycles 19-20 pending push resolved.
+
+---
+
+# Challenge #117 — Track 5 phase 3 cycle 1 (2026-12-07 21:55)
+
+- stage: run (phase 3)
+- Front E AUDIT COMPLETE: all 159 published N>150 structures re-relaxed
+  (L-BFGS, gtol 1e-9) — 159/159 return identical structures
+  (max coord shift < tol), dE ~ 1e-10, 0 beaten, 0 errors.
+  Conclusion: every published putative GM is a stable local minimum;
+  no "free" bounty from the published table. Kill criterion met
+  (negative result for front E). Audit data: .knowledge/lj-clusters/
+  audit_n150.json.
+- Front D running: niching_ga on prey 75, 76, 77 (2 seeds each,
+  steps 40) in background; N=38 already done (gap -7.9e-08).
+- Push: fork at bc7460f, synced.
