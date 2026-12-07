@@ -93,3 +93,4 @@ skills/autoresearch-topics
 # Cycle 7: curated Doye dataset only (raw tar + extracted point files regenerable)
 .knowledge/lj-clusters/doye_full/LJ.tar
 .knowledge/lj-clusters/doye_full/[0-9]*
+.knowledge/lj-clusters/n150_raw/

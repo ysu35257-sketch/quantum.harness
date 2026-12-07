@@ -1,0 +1,956 @@
+{
+ "151": {
+  "energy": -899.181011,
+  "recomputed": -899.1810114836367,
+  "delta": 4.836366542804171e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\151.TXT"
+ },
+ "152": {
+  "energy": -905.429627,
+  "recomputed": -905.429626693381,
+  "delta": 3.066189719902468e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\152.TXT"
+ },
+ "153": {
+  "energy": -911.707448,
+  "recomputed": -911.7074482670433,
+  "delta": 2.670433332241373e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\153.TXT"
+ },
+ "154": {
+  "energy": -918.020913,
+  "recomputed": -918.0209128971202,
+  "delta": 1.0287976692779921e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\154.TXT"
+ },
+ "155": {
+  "energy": -924.445646,
+  "recomputed": -924.4456460327166,
+  "delta": 3.271657078585122e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\155.TXT"
+ },
+ "156": {
+  "energy": -931.307705,
+  "recomputed": -931.3077048769856,
+  "delta": 1.2301450169616146e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\156.TXT"
+ },
+ "157": {
+  "energy": -938.494113,
+  "recomputed": -938.4941134443116,
+  "delta": 4.443115813046461e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\157.TXT"
+ },
+ "158": {
+  "energy": -944.793386,
+  "recomputed": -944.7933860780686,
+  "delta": 7.806852408975828e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\158.TXT"
+ },
+ "159": {
+  "energy": -951.091036,
+  "recomputed": -951.0910361540775,
+  "delta": 1.5407749742735177e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\159.TXT"
+ },
+ "160": {
+  "energy": -957.110858,
+  "recomputed": -957.1108580167656,
+  "delta": 1.676562533248216e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\160.TXT"
+ },
+ "161": {
+  "energy": -963.733556,
+  "recomputed": -963.7335564885149,
+  "delta": 4.88514842800214e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\161.TXT"
+ },
+ "162": {
+  "energy": -970.632016,
+  "recomputed": -970.6320161921541,
+  "delta": 1.9215406155126402e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\162.TXT"
+ },
+ "163": {
+  "energy": -977.816007,
+  "recomputed": -977.8160066093347,
+  "delta": 3.9066526369424537e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\163.TXT"
+ },
+ "164": {
+  "energy": -984.111386,
+  "recomputed": -984.1113856451936,
+  "delta": 3.548063887137687e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\164.TXT"
+ },
+ "165": {
+  "energy": -990.405689,
+  "recomputed": -990.405688929491,
+  "delta": 7.050903150229715e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\165.TXT"
+ },
+ "166": {
+  "energy": -996.549774,
+  "recomputed": -996.5497737972593,
+  "delta": 2.0274069356673863e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\166.TXT"
+ },
+ "167": {
+  "energy": -1003.545072,
+  "recomputed": -1003.5450720579005,
+  "delta": 5.79004790779436e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\167.TXT"
+ },
+ "168": {
+  "energy": -1010.726765,
+  "recomputed": -1010.7267652452987,
+  "delta": 2.4529867914679926e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\168.TXT"
+ },
+ "169": {
+  "energy": -1017.611215,
+  "recomputed": -1017.6112153077972,
+  "delta": 3.077972223763936e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\169.TXT"
+ },
+ "170": {
+  "energy": -1024.791797,
+  "recomputed": -1024.7917966060456,
+  "delta": 3.9395445128320716e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\170.TXT"
+ },
+ "171": {
+  "energy": -1031.971855,
+  "recomputed": -1031.97185453086,
+  "delta": 4.691401045420207e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\171.TXT"
+ },
+ "172": {
+  "energy": -1039.154907,
+  "recomputed": -1039.1549071925886,
+  "delta": 1.9258845895819832e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\172.TXT"
+ },
+ "173": {
+  "energy": -1046.334455,
+  "recomputed": -1046.3344552500598,
+  "delta": 2.5005988391058054e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\173.TXT"
+ },
+ "174": {
+  "energy": -1052.781192,
+  "recomputed": -1052.7811921455304,
+  "delta": 1.4553052096744068e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\174.TXT"
+ },
+ "175": {
+  "energy": -1059.229971,
+  "recomputed": -1059.229970890464,
+  "delta": 1.0953590390272439e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\175.TXT"
+ },
+ "176": {
+  "energy": -1065.67813,
+  "recomputed": -1065.6781300441069,
+  "delta": 4.410685505717993e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\176.TXT"
+ },
+ "177": {
+  "energy": -1072.614798,
+  "recomputed": -1072.6147983634403,
+  "delta": 3.634402219176991e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\177.TXT"
+ },
+ "178": {
+  "energy": -1079.083854,
+  "recomputed": -1079.0838544698745,
+  "delta": 4.6987452151370235e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\178.TXT"
+ },
+ "179": {
+  "energy": -1085.454779,
+  "recomputed": -1085.4547787774648,
+  "delta": 2.2253516362980008e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\179.TXT"
+ },
+ "180": {
+  "energy": -1092.632624,
+  "recomputed": -1092.6326244768293,
+  "delta": 4.768292001244845e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\180.TXT"
+ },
+ "181": {
+  "energy": -1099.411614,
+  "recomputed": -1099.4116142375362,
+  "delta": 2.3753614186716732e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\181.TXT"
+ },
+ "182": {
+  "energy": -1105.863712,
+  "recomputed": -1105.8637123921542,
+  "delta": 3.9215410652104765e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\182.TXT"
+ },
+ "183": {
+  "energy": -1112.315227,
+  "recomputed": -1112.3152271843687,
+  "delta": 1.8436867321725003e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\183.TXT"
+ },
+ "184": {
+  "energy": -1118.767663,
+  "recomputed": -1118.7676629186078,
+  "delta": 8.139227247738745e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\184.TXT"
+ },
+ "185": {
+  "energy": -1125.493794,
+  "recomputed": -1125.4937943505809,
+  "delta": 3.5058087632933166e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\185.TXT"
+ },
+ "186": {
+  "energy": -1132.669966,
+  "recomputed": -1132.669966174707,
+  "delta": 1.7470711100031622e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\186.TXT"
+ },
+ "187": {
+  "energy": -1139.455696,
+  "recomputed": -1139.4556958263545,
+  "delta": 1.7364550330967177e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\187.TXT"
+ },
+ "188": {
+  "energy": -1146.439107,
+  "recomputed": -1146.4391070825616,
+  "delta": 8.256165529019199e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\188.TXT"
+ },
+ "189": {
+  "energy": -1153.637019,
+  "recomputed": -1153.6370191866586,
+  "delta": 1.8665855350263882e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\189.TXT"
+ },
+ "190": {
+  "energy": -1161.301939,
+  "recomputed": -1161.301938544514,
+  "delta": 4.5548586058430374e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\190.TXT"
+ },
+ "191": {
+  "energy": -1168.499654,
+  "recomputed": -1168.4996538519854,
+  "delta": 1.48014578371658e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\191.TXT"
+ },
+ "192": {
+  "energy": -1175.697144,
+  "recomputed": -1175.6971444799756,
+  "delta": 4.799755970452679e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\192.TXT"
+ },
+ "193": {
+  "energy": -1181.917924,
+  "recomputed": -1181.9179240356734,
+  "delta": 3.567333806131501e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\193.TXT"
+ },
+ "194": {
+  "energy": -1189.094682,
+  "recomputed": -1189.0946816508917,
+  "delta": 3.4910817703348584e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\194.TXT"
+ },
+ "195": {
+  "energy": -1196.09214,
+  "recomputed": -1196.0921402984309,
+  "delta": 2.9843090487702284e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\195.TXT"
+ },
+ "196": {
+  "energy": -1203.268658,
+  "recomputed": -1203.2686576961535,
+  "delta": 3.0384649107872974e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\196.TXT"
+ },
+ "197": {
+  "energy": -1209.721287,
+  "recomputed": -1209.7212872374964,
+  "delta": 2.3749635147396475e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\197.TXT"
+ },
+ "198": {
+  "energy": -1216.176003,
+  "recomputed": -1216.1760031816725,
+  "delta": 1.816724761738442e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\198.TXT"
+ },
+ "199": {
+  "energy": -1222.627677,
+  "recomputed": -1222.6276768254063,
+  "delta": 1.7459365153627004e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\199.TXT"
+ },
+ "200": {
+  "energy": -1229.184776,
+  "recomputed": -1229.184775618113,
+  "delta": 3.818870482064085e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\200.TXT"
+ },
+ "201": {
+  "energy": -1236.124256,
+  "recomputed": -1236.1242562215068,
+  "delta": 2.2150675249577034e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\201.TXT"
+ },
+ "202": {
+  "energy": -1243.298618,
+  "recomputed": -1243.2986180043786,
+  "delta": 4.37853486801032e-09,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\202.TXT"
+ },
+ "203": {
+  "energy": -1250.10661,
+  "recomputed": -1250.106610392552,
+  "delta": 3.925520104530733e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\203.TXT"
+ },
+ "204": {
+  "energy": -1257.320613,
+  "recomputed": -1257.320613488967,
+  "delta": 4.889668616669951e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\204.TXT"
+ },
+ "205": {
+  "energy": -1264.49057,
+  "recomputed": -1264.490569937026,
+  "delta": 6.297386789810844e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\205.TXT"
+ },
+ "206": {
+  "energy": -1271.663247,
+  "recomputed": -1271.6632466126305,
+  "delta": 3.873694822686957e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\206.TXT"
+ },
+ "207": {
+  "energy": -1278.838727,
+  "recomputed": -1278.8387274432318,
+  "delta": 4.432317837199662e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\207.TXT"
+ },
+ "208": {
+  "energy": -1285.835602,
+  "recomputed": -1285.8356018096572,
+  "delta": 1.9034291653952096e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\208.TXT"
+ },
+ "209": {
+  "energy": -1293.010784,
+  "recomputed": -1293.0107835944893,
+  "delta": 4.0551071833760943e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\209.TXT"
+ },
+ "210": {
+  "energy": -1300.006412,
+  "recomputed": -1300.0064120971047,
+  "delta": 9.710470294521656e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\210.TXT"
+ },
+ "211": {
+  "energy": -1307.181286,
+  "recomputed": -1307.181285681156,
+  "delta": 3.1884405871096533e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\211.TXT"
+ },
+ "212": {
+  "energy": -1314.173556,
+  "recomputed": -1314.1735563756947,
+  "delta": 3.756947535293875e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\212.TXT"
+ },
+ "213": {
+  "energy": -1321.349995,
+  "recomputed": -1321.3499947650555,
+  "delta": 2.3494453671446536e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\213.TXT"
+ },
+ "214": {
+  "energy": -1327.804472,
+  "recomputed": -1327.8044721880767,
+  "delta": 1.8807668311637826e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\214.TXT"
+ },
+ "215": {
+  "energy": -1334.25822,
+  "recomputed": -1334.2582201469627,
+  "delta": 1.469627477490576e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\215.TXT"
+ },
+ "216": {
+  "energy": -1340.711237,
+  "recomputed": -1340.7112373465297,
+  "delta": 3.465297595539596e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\216.TXT"
+ },
+ "217": {
+  "energy": -1347.250525,
+  "recomputed": -1347.250524973117,
+  "delta": 2.6882844395004213e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\217.TXT"
+ },
+ "218": {
+  "energy": -1354.192036,
+  "recomputed": -1354.1920363202594,
+  "delta": 3.2025945984059945e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\218.TXT"
+ },
+ "219": {
+  "energy": -1361.365568,
+  "recomputed": -1361.36556833347,
+  "delta": 3.3347009775752667e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\219.TXT"
+ },
+ "220": {
+  "energy": -1368.349193,
+  "recomputed": -1368.3491928834776,
+  "delta": 1.1652241482806858e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\220.TXT"
+ },
+ "221": {
+  "energy": -1375.518589,
+  "recomputed": -1375.518588770993,
+  "delta": 2.2900712792761624e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\221.TXT"
+ },
+ "222": {
+  "energy": -1382.690887,
+  "recomputed": -1382.6908871063576,
+  "delta": 1.0635767466737889e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\222.TXT"
+ },
+ "223": {
+  "energy": -1389.687271,
+  "recomputed": -1389.6872705022704,
+  "delta": 4.977296157449018e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\223.TXT"
+ },
+ "224": {
+  "energy": -1396.859048,
+  "recomputed": -1396.859047569187,
+  "delta": 4.3081308831460774e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\224.TXT"
+ },
+ "225": {
+  "energy": -1403.856865,
+  "recomputed": -1403.8568647292047,
+  "delta": 2.707952262426261e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\225.TXT"
+ },
+ "226": {
+  "energy": -1411.028063,
+  "recomputed": -1411.0280626467809,
+  "delta": 3.532190930854995e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\226.TXT"
+ },
+ "227": {
+  "energy": -1418.020129,
+  "recomputed": -1418.0201285679977,
+  "delta": 4.3200225263717584e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\227.TXT"
+ },
+ "228": {
+  "energy": -1425.193032,
+  "recomputed": -1425.1930319196972,
+  "delta": 8.030269782466348e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\228.TXT"
+ },
+ "229": {
+  "energy": -1432.183492,
+  "recomputed": -1432.1834917016813,
+  "delta": 2.983185822813539e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\229.TXT"
+ },
+ "230": {
+  "energy": -1439.358239,
+  "recomputed": -1439.358238746527,
+  "delta": 2.534729901526589e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\230.TXT"
+ },
+ "231": {
+  "energy": -1445.811016,
+  "recomputed": -1445.8110163340575,
+  "delta": 3.3405740396119654e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\231.TXT"
+ },
+ "232": {
+  "energy": -1452.263306,
+  "recomputed": -1452.2633059326417,
+  "delta": 6.735831448168028e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\232.TXT"
+ },
+ "233": {
+  "energy": -1458.930499,
+  "recomputed": -1458.930499131738,
+  "delta": 1.3173803381505422e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\233.TXT"
+ },
+ "234": {
+  "energy": -1465.923516,
+  "recomputed": -1465.9235159331863,
+  "delta": 6.681375452899374e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\234.TXT"
+ },
+ "235": {
+  "energy": -1473.095365,
+  "recomputed": -1473.095365214932,
+  "delta": 2.1493201529665384e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\235.TXT"
+ },
+ "236": {
+  "energy": -1480.034329,
+  "recomputed": -1480.0343294215374,
+  "delta": 4.215373792249011e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\236.TXT"
+ },
+ "237": {
+  "energy": -1487.236324,
+  "recomputed": -1487.2363237154757,
+  "delta": 2.845242761395639e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\237.TXT"
+ },
+ "238": {
+  "energy": -1494.438248,
+  "recomputed": -1494.4382482320298,
+  "delta": 2.3202983356895857e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\238.TXT"
+ },
+ "239": {
+  "energy": -1501.396062,
+  "recomputed": -1501.3960618273018,
+  "delta": 1.7269826457777526e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\239.TXT"
+ },
+ "240": {
+  "energy": -1508.562918,
+  "recomputed": -1508.5629179560324,
+  "delta": 4.396770236780867e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\240.TXT"
+ },
+ "241": {
+  "energy": -1515.554577,
+  "recomputed": -1515.5545769486903,
+  "delta": 5.1309825721546076e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\241.TXT"
+ },
+ "242": {
+  "energy": -1522.723264,
+  "recomputed": -1522.7232644917503,
+  "delta": 4.917503702017711e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\242.TXT"
+ },
+ "243": {
+  "energy": -1529.712151,
+  "recomputed": -1529.7121506734272,
+  "delta": 3.2657271731295623e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\243.TXT"
+ },
+ "244": {
+  "energy": -1536.882829,
+  "recomputed": -1536.8828290419963,
+  "delta": 4.199637260171585e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\244.TXT"
+ },
+ "245": {
+  "energy": -1544.027626,
+  "recomputed": -1544.0276263565868,
+  "delta": 3.565867245924892e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\245.TXT"
+ },
+ "246": {
+  "energy": -1551.250719,
+  "recomputed": -1551.2507186378941,
+  "delta": 3.6210576581652276e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\246.TXT"
+ },
+ "247": {
+  "energy": -1558.474329,
+  "recomputed": -1558.474329121652,
+  "delta": 1.2165219231974334e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\247.TXT"
+ },
+ "248": {
+  "energy": -1565.641242,
+  "recomputed": -1565.641241569672,
+  "delta": 4.303278728912119e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\248.TXT"
+ },
+ "249": {
+  "energy": -1572.626135,
+  "recomputed": -1572.6261352231445,
+  "delta": 2.2314452507998794e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\249.TXT"
+ },
+ "250": {
+  "energy": -1579.794975,
+  "recomputed": -1579.7949747763873,
+  "delta": 2.2361268747772556e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\250.TXT"
+ },
+ "251": {
+  "energy": -1586.776382,
+  "recomputed": -1586.7763824362419,
+  "delta": 4.3624186218949035e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\251.TXT"
+ },
+ "252": {
+  "energy": -1593.947314,
+  "recomputed": -1593.947314017947,
+  "delta": 1.7947058950085193e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\252.TXT"
+ },
+ "253": {
+  "energy": -1600.924857,
+  "recomputed": -1600.9248573861696,
+  "delta": 3.861696313833818e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\253.TXT"
+ },
+ "254": {
+  "energy": -1608.097732,
+  "recomputed": -1608.097732165497,
+  "delta": 1.6549711290281266e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\254.TXT"
+ },
+ "255": {
+  "energy": -1615.070412,
+  "recomputed": -1615.070412297977,
+  "delta": 2.9797706702083815e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\255.TXT"
+ },
+ "256": {
+  "energy": -1622.245574,
+  "recomputed": -1622.2455740948888,
+  "delta": 9.488871910434682e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\256.TXT"
+ },
+ "257": {
+  "energy": -1629.213139,
+  "recomputed": -1629.2131388997973,
+  "delta": 1.002026692731306e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\257.TXT"
+ },
+ "258": {
+  "energy": -1636.390612,
+  "recomputed": -1636.3906118817226,
+  "delta": 1.1827728485513944e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\258.TXT"
+ },
+ "259": {
+  "energy": -1642.110092,
+  "recomputed": -1642.1100924122445,
+  "delta": 4.122446171095362e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\259.TXT"
+ },
+ "260": {
+  "energy": -1649.164496,
+  "recomputed": -1649.1644959660596,
+  "delta": 3.3940523280762136e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\260.TXT"
+ },
+ "261": {
+  "energy": -1656.388419,
+  "recomputed": -1656.3884191724987,
+  "delta": 1.724986304907361e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\261.TXT"
+ },
+ "262": {
+  "energy": -1662.887875,
+  "recomputed": -1662.8878752505195,
+  "delta": 2.5051963348232675e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\262.TXT"
+ },
+ "263": {
+  "energy": -1670.097576,
+  "recomputed": -1670.0975757426834,
+  "delta": 2.573165147623513e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\263.TXT"
+ },
+ "264": {
+  "energy": -1677.266825,
+  "recomputed": -1677.266825206701,
+  "delta": 2.0670108824560884e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\264.TXT"
+ },
+ "265": {
+  "energy": -1684.504305,
+  "recomputed": -1684.504304553009,
+  "delta": 4.4699095269606914e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\265.TXT"
+ },
+ "266": {
+  "energy": -1691.73178,
+  "recomputed": -1691.731779680567,
+  "delta": 3.1943318390403874e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\266.TXT"
+ },
+ "267": {
+  "energy": -1698.959265,
+  "recomputed": -1698.9592649070446,
+  "delta": 9.295536074205302e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\267.TXT"
+ },
+ "268": {
+  "energy": -1706.182605,
+  "recomputed": -1706.182604742941,
+  "delta": 2.570589003880741e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\268.TXT"
+ },
+ "269": {
+  "energy": -1713.405225,
+  "recomputed": -1713.4052252476195,
+  "delta": 2.4761948225204833e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\269.TXT"
+ },
+ "270": {
+  "energy": -1720.333106,
+  "recomputed": -1720.3331064882889,
+  "delta": 4.882888333668234e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\270.TXT"
+ },
+ "271": {
+  "energy": -1727.556298,
+  "recomputed": -1727.5562984870605,
+  "delta": 4.87060560772079e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\271.TXT"
+ },
+ "272": {
+  "energy": -1734.562757,
+  "recomputed": -1734.5627569224323,
+  "delta": 7.756761988275684e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\272.TXT"
+ },
+ "273": {
+  "energy": -1741.79981,
+  "recomputed": -1741.7998101098374,
+  "delta": 1.0983740139636211e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\273.TXT"
+ },
+ "274": {
+  "energy": -1749.037375,
+  "recomputed": -1749.0373754136974,
+  "delta": 4.13697307521943e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\274.TXT"
+ },
+ "275": {
+  "energy": -1756.274006,
+  "recomputed": -1756.2740060499668,
+  "delta": 4.9966729420702904e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\275.TXT"
+ },
+ "276": {
+  "energy": -1763.510651,
+  "recomputed": -1763.5106513518367,
+  "delta": 3.5183666113880463e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\276.TXT"
+ },
+ "277": {
+  "energy": -1770.737074,
+  "recomputed": -1770.7370739755027,
+  "delta": 2.4497239792253822e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\277.TXT"
+ },
+ "278": {
+  "energy": -1777.964004,
+  "recomputed": -1777.9640038103523,
+  "delta": 1.8964760784001555e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\278.TXT"
+ },
+ "279": {
+  "energy": -1785.190407,
+  "recomputed": -1785.19040678076,
+  "delta": 2.1924006432527676e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\279.TXT"
+ },
+ "280": {
+  "energy": -1792.417316,
+  "recomputed": -1792.4173159076927,
+  "delta": 9.23073457670398e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\280.TXT"
+ },
+ "281": {
+  "energy": -1799.338553,
+  "recomputed": -1799.3385530968726,
+  "delta": 9.687255442258902e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\281.TXT"
+ },
+ "282": {
+  "energy": -1806.565298,
+  "recomputed": -1806.5652984755636,
+  "delta": 4.7556363824696746e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\282.TXT"
+ },
+ "283": {
+  "energy": -1813.550736,
+  "recomputed": -1813.5507361559903,
+  "delta": 1.5599039215885568e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\283.TXT"
+ },
+ "284": {
+  "energy": -1820.787123,
+  "recomputed": -1820.7871234126671,
+  "delta": 4.126670773985097e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\284.TXT"
+ },
+ "285": {
+  "energy": -1828.302131,
+  "recomputed": -1828.3021305854566,
+  "delta": 4.1454336496826727e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\285.TXT"
+ },
+ "286": {
+  "energy": -1835.537846,
+  "recomputed": -1835.5378464145322,
+  "delta": 4.1453222365817055e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\286.TXT"
+ },
+ "287": {
+  "energy": -1842.774084,
+  "recomputed": -1842.7740836665826,
+  "delta": 3.3341734706482384e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\287.TXT"
+ },
+ "288": {
+  "energy": -1850.010842,
+  "recomputed": -1850.0108423601791,
+  "delta": 3.6017922866449226e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\288.TXT"
+ },
+ "289": {
+  "energy": -1857.246,
+  "recomputed": -1857.2459997105952,
+  "delta": 2.8940485208295286e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\289.TXT"
+ },
+ "290": {
+  "energy": -1864.509413,
+  "recomputed": -1864.5094134128635,
+  "delta": 4.1286352825409267e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\290.TXT"
+ },
+ "291": {
+  "energy": -1872.304265,
+  "recomputed": -1872.3352993128474,
+  "delta": 0.031034312847395995,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\291.TXT"
+ },
+ "292": {
+  "energy": -1881.193243,
+  "recomputed": -1881.193242514334,
+  "delta": 4.856658506469103e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\292.TXT"
+ },
+ "293": {
+  "energy": -1888.4274,
+  "recomputed": -1888.4270858969476,
+  "delta": 0.00031410305246026837,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\293.TXT"
+ },
+ "294": {
+  "energy": -1895.687896,
+  "recomputed": -1895.6878956540938,
+  "delta": 3.459060735622188e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\294.TXT"
+ },
+ "295": {
+  "energy": -1903.525774,
+  "recomputed": -1903.5257744198932,
+  "delta": 4.198932401777711e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\295.TXT"
+ },
+ "296": {
+  "energy": -1911.461967,
+  "recomputed": -1911.4619666403005,
+  "delta": 3.5969947020930704e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\296.TXT"
+ },
+ "297": {
+  "energy": -1920.405571,
+  "recomputed": -1920.405570697254,
+  "delta": 3.027460024895845e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\297.TXT"
+ },
+ "298": {
+  "energy": -1927.638785,
+  "recomputed": -1927.6387851161692,
+  "delta": 1.161690761364298e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\298.TXT"
+ },
+ "299": {
+  "energy": -1934.87252,
+  "recomputed": -1934.8725197630004,
+  "delta": 2.369995399931213e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\299.TXT"
+ },
+ "300": {
+  "energy": -1942.106775,
+  "recomputed": -1942.106774909542,
+  "delta": 9.045788829098456e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\300.TXT"
+ },
+ "301": {
+  "energy": -1949.341015,
+  "recomputed": -1949.341014600112,
+  "delta": 3.9988799471757375e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\301.TXT"
+ },
+ "302": {
+  "energy": -1956.575239,
+  "recomputed": -1956.5752386784236,
+  "delta": 3.2157640816876665e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\302.TXT"
+ },
+ "303": {
+  "energy": -1963.809983,
+  "recomputed": -1963.8099829260077,
+  "delta": 7.399239621008746e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\303.TXT"
+ },
+ "304": {
+  "energy": -1971.044144,
+  "recomputed": -1971.0441438566513,
+  "delta": 1.4334864317788742e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\304.TXT"
+ },
+ "305": {
+  "energy": -1978.278824,
+  "recomputed": -1978.2788244604362,
+  "delta": 4.604362402460538e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\305.TXT"
+ },
+ "306": {
+  "energy": -1985.513488,
+  "recomputed": -1985.513487999015,
+  "delta": 9.849827620200813e-10,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\306.TXT"
+ },
+ "307": {
+  "energy": -1992.748134,
+  "recomputed": -1992.7481343137927,
+  "delta": 3.137927251373185e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\307.TXT"
+ },
+ "308": {
+  "energy": -1999.9833,
+  "recomputed": -1999.9832999275552,
+  "delta": 7.244489097502083e-08,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\308.TXT"
+ },
+ "309": {
+  "energy": -2007.218985,
+  "recomputed": -2007.218985155152,
+  "delta": 1.551520654174965e-07,
+  "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\309.TXT"
+ }
+}
