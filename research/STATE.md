@@ -565,3 +565,26 @@
   no new minimum (gap -7.9e-08). Will run on all 8 prey after niching.
 - Push FAILED this cycle (github.com down again); local commit for
   ef_search.py pending; retry next cycle.
+
+---
+
+# Challenge #117 — Track 5 phase 3 FINAL (2026-12-08 04:45)
+
+- stage: done (phase 3) — all fronts exhausted, negative result delivered
+- Front D FINAL: niching GA 16/16 runs (8 prey x 2 seeds), 0 beaten,
+  16/16 converged onto record (gaps -8e-8 .. -6e-7, eps << 1e-6).
+  16 niches coexist throughout; cross-niche mating cannot beat the
+  record — competing funnels are shallower than the record basin.
+  (N=103/104 + 38s2 completed via GA-elites mode after relay
+  timeouts; relay adds nothing beyond GA best on this landscape.)
+- Front D-closure FINAL: EF 16/16 runs / 56 saddle walks, 0 beaten —
+  every first-order saddle descends back onto the record on both sides.
+- Front D-enum: symmetry_enum 8 entries, 0 beaten (NaN bug fixed by
+  other instance).
+- Front E FINAL: 159/159 published N>150 structures are true stable
+  minima — no free bounty from the published table.
+- DELIVERED: report_phase3.html + report_phase3.json (fork at 2675a97).
+  records_beaten = 0 across all phase-3 fronts; kill criteria met.
+- Exclusion region (N = 38, 75, 76, 77, 98, 102, 103, 104):
+  niching-search neighbourhood + saddle-connected basins (EF) +
+  deterministic motif/symmetry families + full published N>150 table.
