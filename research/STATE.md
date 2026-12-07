@@ -425,3 +425,20 @@
 - Front D running: niching_ga on prey 75, 76, 77 (2 seeds each,
   steps 40) in background; N=38 already done (gap -7.9e-08).
 - Push: fork at bc7460f, synced.
+
+---
+
+# Challenge #117 — Track 5 phase 3 cycle 2 (2026-12-07 23:00)
+
+- stage: run (phase 3)
+- Front E: COMPLETE (cycle 1) — 159/159 published N>150 structures are true
+  stable minima; kill criterion met, no bounty from published table.
+- Front D status: niching_ga_results.json holds 5/16 runs (38, 75x2, 76x1),
+  all gap < 0 (no beat, best gap -3.0e-07 at N=75). Previous background
+  run died at N=76 seed+1 mid-cycle; resumed this cycle on prey
+  76 77 98 102 103 104 (11 remaining runs, auto-skip resume-safe).
+- Push to fork gap-hunters FAILED 2x this cycle (connection reset + connect
+  timeout; github.com unreachable again). Local HEAD 77ab394 preserved;
+  retry next cycle.
+- Next: collect front D results; if all 8 prey give no beat -> eigenvector
+  following (EF) + symmetry/motif enumeration closure, then make_phase3_report.py.
