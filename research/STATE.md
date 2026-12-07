@@ -315,3 +315,23 @@
   front-C kill-criterion table), motif_ga_results.json (9 entries),
   motif_ga_confirm.json (8 prey), n150_baseline.json, records_xyz_candidates/
   motif_ga_LJ291_anomaly.xyz (validated data-quality correction).
+
+# Challenge #117 — Track 5 cycle 17 (2026-12-07 18:00): final verification, task closed
+- stage: phase2-done -> done   # phase 2 exhausted; all deliverables verified
+- Push SUCCEEDED this cycle: 9bde8f0..2d4466c synced to fork gap-hunters
+  (branch challenge/lj-bounty-117; cycle-16 local commit delivered after
+  2 failed attempts). ls-remote spot-check hit a transient connection reset
+  but the push itself confirmed sync.
+- Final verification pass: report_phase2.json parses (9 hunted N>150,
+  0 records beaten, all rows verified=true); motif_ga_results.json (9
+  entries) + motif_ga_confirm.json (8 prey) present; n150_baseline.json
+  present; records_xyz_candidates/motif_ga_LJ291_anomaly.xyz revalidated
+  via validate.py independent pure-Python recompute: E = -1872.335299313,
+  min pair distance 1.0258 (valid stationary minimum, 0.031034 deeper than
+  the table's published energy — data-quality correction, not a new record).
+- Phase-2 conclusion: fronts A (N>150 external baseline + motif-GA hunt,
+  9 sizes) and C (motif-fidelity GA operators, 8 phase-1 prey confirm)
+  both exhausted with kill criteria met. 0/9 + 0/8 records beaten; every
+  GA population converges onto the published record — record basins are
+  robust to motif recombination at every size tried. Negative result
+  delivered with full rigor (report_phase2.html/json + exclusion tables).
