@@ -265,7 +265,9 @@ def main():
                     f"-> {path}")
         # active learning: pool best structures, retrain
         pool = round_best
-        if rnd < args.rounds - 1:
+        if rnd < args.rounds - 1 and round_best:
+            # skip pointless retrain when this round produced nothing new
+            # (resume case: all pairs already done -> empty pool)
             log(f"retraining with active-learning pool ({len(pool)} structures)")
             t0 = time.time()
             train_model(model, records, MOTIF_OF_N, epochs=args.epochs,

@@ -41,3 +41,94 @@ epoch  19  loss -393.1224
 [2026-12-07 00:17:50] N=104 [gnn#6] best E=-553.571774 (record -582.086642, gap +28.5149)
 [2026-12-07 00:17:50] retraining with active-learning pool (2 structures)
 epoch   0  loss -394.4268
+/usr/bin/bash: line 11: .venv/Scripts/python.exe: No such file or directory
+[2026-12-07 02:05:28] resumed: model loaded, 8 (round,N) pairs already done
+[2026-12-07 02:05:28] === active-learning round 1/3 ===
+[2026-12-07 02:05:28] N=38 already done, skipping
+[2026-12-07 02:05:28] N=75 already done, skipping
+[2026-12-07 02:05:28] N=76 already done, skipping
+[2026-12-07 02:05:28] N=77 already done, skipping
+[2026-12-07 02:05:28] N=98 already done, skipping
+[2026-12-07 02:05:28] N=102 already done, skipping
+[2026-12-07 02:05:28] N=103 already done, skipping
+[2026-12-07 02:05:28] N=104 already done, skipping
+[2026-12-07 02:05:28] retraining with active-learning pool (0 structures)
+epoch   0  loss -394.4268
+epoch  10  loss -399.2578
+epoch  19  loss -400.9631
+[2026-12-07 02:22:03] retraining done in 995.1s
+[2026-12-07 02:22:03] === active-learning round 2/3 ===
+[2026-12-07 02:26:33] N=38 [tmpl#0] best E=-169.802105 (record -173.928427, gap +4.1263)
+[2026-12-07 02:42:58] N=75 [gnn#6] best E=-382.918608 (record -397.492331, gap +14.5737)
+[2026-12-07 02:52:39] N=76 [gnn#0] best E=-393.837378 (record -402.894866, gap +9.0575)
+[2026-12-07 03:04:17] N=77 [gnn#3] best E=-398.501042 (record -409.083517, gap +10.5825)
+[2026-12-07 03:23:35] N=98 [gnn#1] best E=-518.371426 (record -543.665361, gap +25.2939)
+/usr/bin/bash: line 11: .venv/Scripts/python.exe: No such file or directory
+[2026-12-07 04:01:13] resumed: model loaded, 13 (round,N) pairs already done
+[2026-12-07 04:01:13] === active-learning round 1/3 ===
+[2026-12-07 04:01:13] N=38 already done, skipping
+[2026-12-07 04:01:13] N=75 already done, skipping
+[2026-12-07 04:01:13] N=76 already done, skipping
+[2026-12-07 04:01:13] N=77 already done, skipping
+[2026-12-07 04:01:13] N=98 already done, skipping
+[2026-12-07 04:01:13] N=102 already done, skipping
+[2026-12-07 04:01:13] N=103 already done, skipping
+[2026-12-07 04:01:13] N=104 already done, skipping
+[2026-12-07 04:01:13] retraining with active-learning pool (0 structures)
+epoch   0  loss -401.4764
+epoch  10  loss -402.5318
+epoch  19  loss -403.1729
+[2026-12-07 04:16:50] retraining done in 936.7s
+[2026-12-07 04:16:50] === active-learning round 2/3 ===
+[2026-12-07 04:16:50] N=38 already done, skipping
+[2026-12-07 04:16:50] N=75 already done, skipping
+[2026-12-07 04:16:50] N=76 already done, skipping
+[2026-12-07 04:16:50] N=77 already done, skipping
+[2026-12-07 04:16:50] N=98 already done, skipping
+[2026-12-07 04:31:14] N=102 [tmpl#3] best E=-552.941605 (record -569.363652, gap +16.4220)
+[2026-12-07 04:46:03] N=103 [tmpl#1] best E=-559.549446 (record -575.766131, gap +16.2167)
+[2026-12-07 04:57:33] N=104 [tmpl#2] best E=-567.683026 (record -582.086642, gap +14.4036)
+[2026-12-07 04:57:33] retraining with active-learning pool (3 structures)
+epoch   0  loss -403.1397
+epoch  10  loss -404.0050
+epoch  19  loss -404.3924
+[2026-12-07 05:13:11] retraining done in 938.5s
+[2026-12-07 05:13:11] === active-learning round 3/3 ===
+[2026-12-07 05:17:54] N=38 [tmpl#3] best E=-169.723191 (record -173.928427, gap +4.2052)
+[2026-12-07 05:27:13] N=75 [gnn#7] best E=-384.995840 (record -397.492331, gap +12.4965)
+[2026-12-07 06:01:31] resumed: model loaded, 18 (round,N) pairs already done
+[2026-12-07 06:01:31] === active-learning round 1/3 ===
+[2026-12-07 06:01:31] N=38 already done, skipping
+[2026-12-07 06:01:31] N=75 already done, skipping
+[2026-12-07 06:01:31] N=76 already done, skipping
+[2026-12-07 06:01:31] N=77 already done, skipping
+[2026-12-07 06:01:31] N=98 already done, skipping
+[2026-12-07 06:01:31] N=102 already done, skipping
+[2026-12-07 06:01:31] N=103 already done, skipping
+[2026-12-07 06:01:31] N=104 already done, skipping
+[2026-12-07 06:01:31] retraining with active-learning pool (0 structures)
+epoch   0  loss -404.3064
+epoch  10  loss -404.9080
+epoch  19  loss -405.2985
+[2026-12-07 06:18:59] retraining done in 1048.7s
+[2026-12-07 06:18:59] === active-learning round 2/3 ===
+[2026-12-07 06:18:59] N=38 already done, skipping
+[2026-12-07 06:18:59] N=75 already done, skipping
+[2026-12-07 06:18:59] N=76 already done, skipping
+[2026-12-07 06:18:59] N=77 already done, skipping
+[2026-12-07 06:18:59] N=98 already done, skipping
+[2026-12-07 06:18:59] N=102 already done, skipping
+[2026-12-07 06:18:59] N=103 already done, skipping
+[2026-12-07 06:18:59] N=104 already done, skipping
+[2026-12-07 06:18:59] retraining with active-learning pool (0 structures)
+epoch   0  loss -405.2948
+epoch  10  loss -405.8353
+epoch  19  loss -406.0120
+[2026-12-07 06:34:34] retraining done in 934.8s
+[2026-12-07 06:34:34] === active-learning round 3/3 ===
+[2026-12-07 06:34:34] N=38 already done, skipping
+[2026-12-07 06:34:34] N=75 already done, skipping
+[2026-12-07 06:45:02] N=76 [tmpl#2] best E=-389.973223 (record -402.894866, gap +12.9216)
+[2026-12-07 06:52:52] N=77 [tmpl#1] best E=-397.492331 (record -409.083517, gap +11.5912)
+[2026-12-07 07:09:03] N=98 [gnn#5] best E=-522.802143 (record -543.665361, gap +20.8632)
+[2026-12-07 07:24:01] N=102 [tmpl#2] best E=-556.175523 (record -569.363652, gap +13.1881)

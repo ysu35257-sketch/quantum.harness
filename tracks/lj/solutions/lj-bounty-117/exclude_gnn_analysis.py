@@ -13,9 +13,9 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.abspath(os.path.join(HERE, "..", "results", "lj-bounty"))
+RES = os.path.abspath(os.path.join(HERE, "..", "..", "results", "lj-bounty"))
 
-with open(os.path.join(HERE, "results", "exclusion_analysis.json"),
+with open(os.path.join(RES, "exclusion_analysis.json"),
           "r", encoding="utf-8") as fh:
     prev = json.load(fh)
 with open(os.path.join(RES, "gnn_campaign_results.json"),
