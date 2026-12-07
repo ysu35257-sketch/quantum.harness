@@ -136,3 +136,23 @@
 - push retry: FAILED again — github.com unreachable (connect timeout,
   3rd consecutive cycle). Local commits 8411553 + e6635f6 preserved on
   challenge/lj-bounty-117; retry next cycle when network returns.
+
+---
+
+# Challenge #117 — Track 5 cycle 11 (2026-12-07 10:09): push succeeded, task closed
+
+- stage: done               # final cycle; all deliverables verified, fork synced
+- overrides:
+  - 2026-12-07: unattended automation run; no new computation needed —
+    campaign complete from cycle 9 (0/8 records beaten), artifacts verified.
+  - 2026-12-07: github.com reachable again — push to fork gap-hunters
+    SUCCEEDED (a250da4..f459448, branch challenge/lj-bounty-117 in sync).
+- verification: gnn_campaign_results.json (24 pairs, 0/8 beaten),
+  exclusion_gnn.json (8 prey, portfolio gap <= 1e-7 on records),
+  report.html (4 sections + negative-result), report.json
+  (records_beaten=0), records_xyz_candidates/ empty.
+- final outcome: negative result — five improvement paths (GNN seeds,
+  energy-weighted loss, motif conditioning, full Doye dataset, 3-round
+  active learning) exhausted on N = 38,75,76,77,98,102,103,104; no record
+  beaten; exclusion region (record-seeded BH + GNN-seed+BH neighbourhood)
+  delivered as the artifact.
