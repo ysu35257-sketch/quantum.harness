@@ -482,3 +482,17 @@
   symmetry/motif enumeration closure, then make_phase3_report.py
   negative-result delivery (exclusion region = niching neighbourhood +
   EF-connected minima).
+
+---
+
+# Challenge #117 — Track 5 phase 3 cycle 3 (2026-12-08 03:05)
+
+- Front D: 12/16 runs done (38,75,76,77,98,102 both seeds): 0 beaten,
+  all converge onto record (gap -1e-7..-6e-7). Prey 103, 104 gens done,
+  relay in flight (bg Pbj3lf).
+- Front D-closure tool READY: ef_search.py (eigenvector following:
+  Hessian -> softest mode -> modified-surface ascent to saddle ->
+  +/- displacement relax). Smoke-tested N=38: runs end-to-end,
+  no new minimum (gap -7.9e-08). Will run on all 8 prey after niching.
+- Push FAILED this cycle (github.com down again); local commit for
+  ef_search.py pending; retry next cycle.
