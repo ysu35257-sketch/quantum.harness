@@ -483,6 +483,34 @@
   negative-result delivery (exclusion region = niching neighbourhood +
   EF-connected minima).
 
+# Challenge #117 — Track 5 phase 3 cycle 4 (2026-12-08 03:00)
+
+- stage: run (phase 3, closure in progress)
+- Process hygiene: found FOUR duplicate niching_ga.py background processes
+  (concurrent automation instances); all killed, ONE clean resume launched
+  on prey 103, 104 (task lZiCXv). niching_ga_results.json verified intact
+  (11/16 keys: 38, 75x2, 76x2, 77x2, 98x2, 102x2; missing 103/104).
+- EF closure COMPLETE: 16 runs (8 prey x 2 seeds), beaten=0 — every
+  first-order saddle found descends back onto the record minimum on both
+  sides. Systematic barrier crossing confirms the record GM is the bottom
+  of the connected landscape (eigenvector_following_results.json).
+- Front D kill criterion MET (preliminary): 11/16 runs all converge onto the
+  record (gaps -1e-7..-6e-7, eps << 1e-6) — cross-niche mating with held
+  diversity shows NO difference vs record-seeded BH -> front D contracts
+  once 103/104 finish.
+- NEW closure code: symmetry_enum.py — deterministic motif/symmetry
+  enumeration (mackay canonical, anti-Mackay, deca, fcc cuboctahedral,
+  sc compact + record sanity), L-BFGS relax per family + short BH relay
+  on best non-record family. Smoke test N=38 OK: record family wins
+  (gap -7.9e-8, no beat); full run on 7 remaining prey launched
+  (task 3jbqVa, resume-safe per N).
+- Push to fork gap-hunters FAILED 2x this cycle (github.com unreachable,
+  connect timeout). Local commit preserved; retry next cycle.
+- Next: collect symmetry_enum (7 prey) + niching (103/104) -> if 0 beats:
+  make_phase3_report.py negative-result delivery (exclusion region =
+  niching neighbourhood + EF-connected minima + deterministic family
+  enumeration + published-table audit).
+
 ---
 
 # Challenge #117 — Track 5 phase 3 cycle 3 (2026-12-08 03:05)

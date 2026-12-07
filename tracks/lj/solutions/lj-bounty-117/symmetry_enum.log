@@ -1,0 +1,12 @@
+[2026-12-08 03:04:12] prey N=75: deterministic motif/symmetry enumeration
+[2026-12-08 03:04:12]   N=75 record         E=-397.492331
+C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\ljcore.py:24: RuntimeWarning: invalid value encountered in subtract
+  E = float(4.0 * (inv_r12 - inv_r6)[iu].sum())
+[2026-12-08 03:04:23]   N=75 mackay_canonical E=nan
+[2026-12-08 03:04:24]   N=75 anti_mackay    E=-0.000641
+[2026-12-08 03:04:25]   N=75 deca           E=-293.849948
+[2026-12-08 03:04:26]   N=75 fcc_cubo       E=-390.445399
+[2026-12-08 03:04:26]   N=75 sc_compact     E=-381.538186
+[2026-12-08 03:04:26] prey N=76: deterministic motif/symmetry enumeration
+[2026-12-08 03:04:26]   N=76 record         E=-402.894866
+[2026-12-08 03:04:41]   N=76 mackay_canonical E=nan
