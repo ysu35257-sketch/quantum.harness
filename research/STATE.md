@@ -121,3 +121,18 @@
   but the 60-step BH relay relaxes every seed back onto the record itself
   — the record funnels are attractors, and no explored neighbourhood
   contains a lower minimum. Five paths exhausted on these 8 prey sizes.
+
+---
+
+# Challenge #117 — Track 5 cycle 10 (2026-12-07 09:15): verification + push retry
+
+- stage: done               # all deliverables verified intact; task complete
+- verification this cycle: campaign log tail confirms "campaign complete,
+  records beaten: 0/8"; exclusion_gnn.json parses (per_n covers all 8 prey,
+  portfolio_gap <= 1e-7 on records, record_robustness present);
+  report.html has all 4 sections (Challenge / Approach / Results /
+  Highlight) + negative-result section; report.json records_beaten=0.
+  No records_xyz_candidates/ dir — nothing below record - 1e-6 to validate.
+- push retry: FAILED again — github.com unreachable (connect timeout,
+  3rd consecutive cycle). Local commits 8411553 + e6635f6 preserved on
+  challenge/lj-bounty-117; retry next cycle when network returns.
