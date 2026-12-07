@@ -390,3 +390,22 @@
     (9 entries), motif_ga_confirm.json (8 prey) all intact.
 - Outcome unchanged: negative result delivered; no record beaten;
   kill criteria for both fronts met and documented.
+
+---
+
+# Challenge #117 — Track 5 phase 3 (2026-12-07 21:35): user-redirected new fronts
+
+- stage: run (phase 3)   # phase 2 done: fronts A (0/9) + C (0/8), negative result delivered
+- overrides:
+  - 2026-12-07: user reviewed phase-2 negative result and approved two new
+    fronts per diagnosis: record GM is the deepest attractor; motif-GA failed
+    via parent collapse (record-seeded parents are all same-funnel).
+    Phase 3 fronts: D = niching GA (fitness sharing + cross-niche mating),
+    E = audit of all 159 published N>150 structures (re-relax + stability).
+- NEW CODE: niching_ga.py (front D), audit_n150.py (front E).
+  niching_ga smoke-tested on N=38: runs end-to-end, 16 niches coexist,
+  best gap -7.9e-08 (no beat, expected). audit_n150 batch 151-170: 20/20
+  pass (relaxation returns identical structure, dE ~ 1e-10) — full audit
+  running in background.
+- push: SUCCEEDED this cycle (23b1244) — github.com reachable again;
+  cycles 19-20 pending push resolved.
