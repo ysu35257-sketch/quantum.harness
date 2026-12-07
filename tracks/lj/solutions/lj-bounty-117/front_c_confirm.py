@@ -51,7 +51,7 @@ def main():
     baseline = M.load_baseline()
     results = []
     for n in PREY:
-        if str(n) not in baseline:
+        if n not in baseline:  # load_baseline() returns int keys
             M.log(f"N={n} not in Doye baseline, skipping")
             continue
         M.log(f"=== front-C confirm N={n} (Doye record) ===")

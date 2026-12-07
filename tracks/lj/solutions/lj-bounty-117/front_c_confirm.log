@@ -1,3 +1,14 @@
 [2026-12-07 13:26:09] N=38 not in Doye baseline, skipping
 [2026-12-07 13:26:09] N=75 not in Doye baseline, skipping
 [2026-12-07 13:26:09] front-C confirm done -> motif_ga_confirm.json
+[2026-12-07 14:06:08] === front-C confirm N=38 (Doye record) ===
+Traceback (most recent call last):
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\front_c_confirm.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\front_c_confirm.py", line 58, in main
+    entry = M.run_n(n, baseline, SEED)
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\motif_ga.py", line 223, in run_n
+    record_E = baseline[n]["energy"]
+               ~~~~~~~~~~~^^^^^^^^^^
+TypeError: 'float' object is not subscriptable
