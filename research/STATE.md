@@ -369,3 +369,24 @@
     than the table's published energy — data-quality correction).
 - challenge #117 track 5 remains CLOSED: fronts A (0/9) + C (0/8) exhausted,
   kill criteria met, negative result + LJ291 anomaly correction delivered.
+
+---
+
+# Challenge #117 — Track 5 cycle 20 (2026-12-07 21:00): post-closure verification, push retry
+
+- stage: done (unchanged; no new computation — task closed at cycle 18)
+- push to fork gap-hunters FAILED again this cycle (2 attempts:
+  "failed to push some refs" + connect timeout to github.com:443).
+  github.com still unreachable from this host. Local commit 0f12321
+  preserved; push remains the single pending item, retry next cycle.
+- Final verification re-pass (independent pure-Python double precision,
+  corrected LJ form 4(r^-12 - r^-6)):
+  - motif_ga_LJ291_anomaly.xyz: N=291, E = -1872.335299313145,
+    min_dist = 1.025784 — matches published record exactly.
+    (First-pass script had a formula typo r^-24; data file is correct.)
+  - report_phase2.json intact: fronts A (9 hunted N>150, 0 beaten,
+    ga_gap <= 3.1e-7 << 1e-6 margin) + C (8/8 converged onto record).
+  - n150_baseline.json (159 entries, 158 verified), motif_ga_results.json
+    (9 entries), motif_ga_confirm.json (8 prey) all intact.
+- Outcome unchanged: negative result delivered; no record beaten;
+  kill criteria for both fronts met and documented.
