@@ -9,4 +9,9 @@
 [2026-12-08 00:08:30] skip 38_20261208 (done)
 [2026-12-08 00:08:30] skip 38_20261209 (done)
 [2026-12-08 00:08:30] prey N=75 seed=20261208: EF (record + 6 kicks)
-[2026-12-08 00:08:30] prey N=75 seed=20261208: EF (record + 6 kicks)
+[2026-12-08 00:08:46] prey N=75 seed=20261208: best_min=-397.4923309828756 record=-397.492330681 beaten=False
+[2026-12-08 00:08:46] prey N=75 seed=20261209: EF (record + 6 kicks)
+[2026-12-08 00:09:18] prey N=75 seed=20261209: best_min=-397.4923309828756 record=-397.492330681 beaten=False
+[2026-12-08 00:09:18] prey N=76 seed=20261208: EF (record + 6 kicks)
+8756 record=-397.492330681 beaten=False
+[2026-12-08 00:09:18] prey N=76 seed=20261208: EF (record + 6 kicks)
