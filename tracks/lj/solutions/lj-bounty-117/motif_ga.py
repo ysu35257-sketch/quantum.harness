@@ -160,8 +160,13 @@ def core_graft(record_x, rng, family, core_frac=0.7):
 def init_population(n, rng, record_x, anchor=0.4, pop=POP):
     """anchor=0 -> pure motif-family population (no record coordinates)."""
     members = []
-    if record_x is not None and rng.random() < anchor:
+    if record_x is not None and anchor > 0:
+        # guaranteed record member: it anchors the elite and its children
+        # (surface mutations / core grafts) explore the record basin's
+        # neighbourhood, where a new lower minimum could hide
         members.append(record_x.copy())
+        if rng.random() < anchor:
+            members.append(record_x + rng.normal(0, 0.05, record_x.shape))
     builders = [lambda: mackay_fragment(n, rng),
                 lambda: lattice_seed(n, rng),
                 lambda: random_soft_sphere(n, rng),
