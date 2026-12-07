@@ -538,6 +538,22 @@
   make_phase3_report.py -> validate (nothing to validate if 0 beats)
   -> commit + push -> phase 3 negative-result delivery -> stage done.
 
+# Challenge #117 — Track 5 phase 3 cycle 5b (2026-12-08 04:10)
+
+- ENUM COMPLETE: 8/8 prey enumerated (task 8ZM199, 70 s), 0 beaten,
+  no NaN entries. Every structural family (Mackay, anti-Mackay, deca,
+  fcc cuboctahedral, sc compact) relaxes onto or ABOVE the record; the
+  record family is the deepest enumerated class at every size
+  (gaps -8e-8 .. -6e-7, all inside the 1e-6 margin). Deterministic
+  enumeration adds no new minimum — exclusion region now covers the
+  canonical motif classes exhaustively.
+- D (niching) still in flight: N=103 seed 20261208 in BH relay phase
+  (task j815jb), then N=104 x2 seeds (~90 min total). 12/16 runs done,
+  all converge onto record (gap -1e-7..-6e-7), 0 beaten.
+- Next cycle: collect niching final 4 runs -> if 0 beats (expected):
+  run make_phase3_report.py (now covers fronts D + E + EF + ENUM) ->
+  commit + push -> phase-3 negative-result delivery -> stage done.
+
 # Challenge #117 — Track 5 phase 3 cycle 3 (2026-12-08 03:05)
 
 - Front D: 12/16 runs done (38,75,76,77,98,102 both seeds): 0 beaten,
