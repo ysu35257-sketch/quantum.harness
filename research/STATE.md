@@ -442,3 +442,19 @@
   retry next cycle.
 - Next: collect front D results; if all 8 prey give no beat -> eigenvector
   following (EF) + symmetry/motif enumeration closure, then make_phase3_report.py.
+
+---
+
+# Challenge #117 — Track 5 phase 3 cycle 2 (2026-12-07 23:55)
+
+- Front D progress: niching GA done for prey 38, 75, 76, 77 (2 seeds
+  each, 40 steps + per-niche mini-BH relay): 8 runs, 0 beaten.
+  Every run converges back onto the record (gap -1e-7 .. -3e-7,
+  eps << 1e-6 margin). 16 niches coexist throughout (diversity held
+  structurally) but no deeper minimum found — consistent with the
+  deepest-attractor diagnosis; even with parent diversity, the
+  competing funnels are shallower than the record basin.
+- Remaining prey 98, 102, 103, 104 running in background (task FsqvtF).
+- Next: after last 4 prey -> if 0/8, run EF (eigenvector following)
+  + symmetry/motif enumeration as exhaustive closure, then
+  make_phase3_report.py negative-result delivery.
