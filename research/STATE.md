@@ -156,3 +156,11 @@
   active learning) exhausted on N = 38,75,76,77,98,102,103,104; no record
   beaten; exclusion region (record-seeded BH + GNN-seed+BH neighbourhood)
   delivered as the artifact.
+
+## Cycle 12 (2026-12-07 11:00) — final verification pass, task closed
+- No new computation: campaign complete since cycle 9 (0/8 records beaten).
+- Artifacts re-verified: gnn_campaign_results.json (3 rounds x 8 prey = 24
+  summary entries), exclusion_gnn.json (all 8 prey, portfolio gap <= 4.1e-7),
+  report.json records_beaten=0, campaign log confirms "records beaten: 0/8".
+- Fork gap-hunters in sync with local HEAD 3be3c97 (ls-remote verified).
+- Kill criterion met; five improvement paths exhausted on 8 prey sizes.
