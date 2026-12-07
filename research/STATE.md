@@ -249,3 +249,23 @@
   venv python.exe = parent+child redirector pair, NOT duplicates — earlier
   "duplicate kills" actually killed live campaigns; process hygiene lesson
   corrected). Push c088ba2 synced.
+
+# Challenge #117 — phase 2 outcome (2026-12-07 15:00): negative on new
+# minima, one record-table anomaly corrected
+- Front A complete: N>150 baseline (Nankai/Shao) 157/159 verified.
+- N=291 anomaly (headline): published energy -1872.304265 inconsistent with
+  published coordinates; recompute+relax = -1872.335299 (validated
+  -1872.335299313). Baseline corrected. NOT a new minimum — a data-quality
+  correction: the table's own coordinates are 0.031 deeper than its energy.
+- Front C complete: motif GA (6 sizes: 151,161,200,231,260,291) — 0/6 beaten.
+  anchor=0.4 converges onto records; anchor=0 exotics stuck +27.45 (N=231);
+  core_graft also +27.45. Record basins at N>150 are robust to motif
+  recombination.
+- Record-hunting GA on N=291 with corrected record + guaranteed record member:
+  population elite = record; children explored the record basin neighbourhood
+  for 6 gens + 25-step BH relay — nothing below -1872.3353 - 1e-6.
+- Deliverables: report_phase2.html/json (tracks/lj/results/lj-bounty/),
+  records_xyz_candidates/motif_ga_LJ291_anomaly.xyz (validated anomaly),
+  motif_ga_results.json, n150_baseline.json.
+- stage: phase2-done. No new global minimum below any published record; the
+  one table inconsistency (LJ291) is corrected and delivered.

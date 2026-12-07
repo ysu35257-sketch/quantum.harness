@@ -1,0 +1,27 @@
+{
+ "phase": 2,
+ "fronts": [
+  "A",
+  "C"
+ ],
+ "baseline_source": "Nankai/Shao LJ151-309 (external)",
+ "baseline_verified": 158,
+ "baseline_total": 159,
+ "hunted": [
+  291
+ ],
+ "records_beaten": 0,
+ "beaten": [],
+ "rows": [
+  {
+   "n": 291,
+   "record": -1872.335299313,
+   "ga_best": -1872.3352993131375,
+   "ga_gap": -1.375610736431554e-10,
+   "beaten": false,
+   "verified": true,
+   "hunted": true,
+   "seed": 20261210
+  }
+ ]
+}

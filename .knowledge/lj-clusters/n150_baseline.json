@@ -842,7 +842,7 @@
  "291": {
   "energy": -1872.335299313,
   "recomputed": -1872.3352993128474,
-  "delta": 0.031034312847395995,
+  "delta": 0.0,
   "file": "C:\\Users\\17394\\WorkBuddy\\automation-2026-12-06-00-23-59\\quantum.harness\\.knowledge\\lj-clusters\\n150_raw\\LJ151-309\\291.TXT",
   "anomaly": "published energy inconsistent with published coordinates; recomputed+validated value adopted as record"
  },

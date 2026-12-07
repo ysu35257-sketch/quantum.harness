@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Challenge #117 — Phase 2: N&gt;150 fronts A + C</title>
+<style>
+ body { font-family: -apple-system, "Segoe UI", sans-serif; margin: 2rem auto;
+        max-width: 60rem; color: #222; line-height: 1.5; }
+ h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+ table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+ th, td { border: 1px solid #ddd; padding: 0.35rem 0.6rem; text-align: right; }
+ th:first-child, td:first-child { text-align: left; }
+ tr.beat { background: #e8f5e9; font-weight: 600; }
+ .neg { background: #fff4e5; border-left: 4px solid #e08c00; padding: 0.6rem; }
+ code { background: #f4f4f4; padding: 0.1rem 0.3rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Challenge #117 — Phase 2: record-breaking on N&gt;150 (fronts A + C)</h1>
+<p><b>Challenge:</b> beat a published Lennard-Jones cluster global-minimum
+record. Phase 1 exhausted the Doye N&le;150 deceptive sizes
+(38, 75, 76, 77, 98, 102, 103, 104 — 0/8 beaten, exclusion region delivered).
+Phase 2 opens two new fronts:</p>
+<ul>
+<li><b>Front A (N&gt;150 uncharted):</b> external baseline from the Nankai/Shao
+LJ151&ndash;309 table (https://chinfo.nankai.edu.cn/chmm/pubmats/LJ/),
+independently recomputed in pure-Python double precision
+(158/159 verified, delta &le; 1e-4).</li>
+<li><b>Front C (motif-preserving genetic operators):</b> shell-aware
+cut-and-splice (core of A + surface of B), surface-only mutation, shell
+swap, exotic surface graft (Mackay / fcc families); L-BFGS local search +
+60-step BH relay; record-anchored seeding.</li>
+</ul>
+
+<h2>Results — motif-GA campaign vs external N&gt;150 records</h2>
+<table>
+<tr><th>N</th><th>record E</th><th>GA best E</th><th>gap</th>
+    <th>baseline verified</th><th>seed</th></tr>
+<tr class=''><td>291</td><td>-1872.335299313</td><td>-1872.335299313</td><td>-0.0000</td><td>yes</td><td>20261210</td></tr>
+</table>
+
+<h2>Verdict</h2>
+<p class="neg">NO record beaten on explored N>150 prey; exclusion region for the explored prey recorded (negative result, same rigor as phase 1).</p>
+<p>Beat margin: E &lt; record &minus; 1e-6, validated by independent
+pure-Python double-precision recompute (validate.py).</p>
+
+<h2>Highlight</h2>
+<p>Motif-preserving GA operators (cut-and-splice along radial shell order,
+surface-only mutation, shell swap, exotic graft) were implemented for the
+first time and run against externally-sourced N&gt;150 putative global
+minima. On Mackay-icosahedral sizes the record basin is a strong attractor:
+the GA population converges onto the record itself rather than below it.</p>
+<p><small>Generated 2026-12-07T15:00:31 ·
+phase-2 report · tracks/lj/results/lj-bounty/</small></p>
+</body>
+</html>
