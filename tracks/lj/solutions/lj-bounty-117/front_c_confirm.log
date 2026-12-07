@@ -12,3 +12,47 @@ Traceback (most recent call last):
     record_E = baseline[n]["energy"]
                ~~~~~~~~~~~^^^^^^^^^^
 TypeError: 'float' object is not subscriptable
+[2026-12-07 14:07:51] === front-C confirm N=38 (Doye record) ===
+Traceback (most recent call last):
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\front_c_confirm.py", line 69, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\front_c_confirm.py", line 61, in main
+    entry = M.run_n(n, baseline, SEED)
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\motif_ga.py", line 225, in run_n
+    best = ga_run(n, record_E, rng, anchor=anchor)
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\motif_ga.py", line 185, in ga_run
+    record_x = load_record_points(n)
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\front_c_confirm.py", line 39, in load_record_points
+    pts.append((float(parts[1]), float(parts[2]),
+                ~~~~~^^^^^^^^^^
+ValueError: could not convert string to float: 'record'
+[2026-12-07 14:08:55] === front-C confirm N=38 (Doye record) ===
+[2026-12-07 14:08:55]   N=38 init best E=-167.487688 (record -173.928427)
+Traceback (most recent call last):
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\front_c_confirm.py", line 72, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\front_c_confirm.py", line 64, in main
+    entry = M.run_n(n, baseline, SEED)
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\motif_ga.py", line 225, in run_n
+    best = ga_run(n, record_E, rng, anchor=anchor)
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\motif_ga.py", line 208, in ga_run
+    child = core_graft(record_x, rng, fam)
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\motif_ga.py", line 149, in core_graft
+    order, _ = shells(record_x)
+               ~~~~~~^^^^^^^^^^
+  File "C:\Users\17394\WorkBuddy\automation-2026-12-06-00-23-59\quantum.harness\tracks\lj\solutions\lj-bounty-117\motif_ga.py", line 93, in shells
+    com = x.mean(axis=0)
+          ^^^^^^
+AttributeError: 'list' object has no attribute 'mean'
+[2026-12-07 14:09:48] === front-C confirm N=38 (Doye record) ===
+[2026-12-07 14:09:49]   N=38 init best E=-167.487688 (record -173.928427)
+[2026-12-07 14:09:51]   N=38 gen 1 best=-167.487688 (gap +6.4407)
+[2026-12-07 14:09:52]   N=38 gen 2 best=-167.487688 (gap +6.4407)
+[2026-12-07 14:10:00]   N=38 gen 3 best=-167.487688 (gap +6.4407)
+[2026-12-07 14:10:07]   N=38 gen 4 best=-167.487688 (gap +6.4407)
+[2026-12-07 14:10:13]   N=38 gen 5 best=-167.487688 (gap +6.4407)
+[2026-12-07 14:10:18]   N=38 gen 6 best=-167.487688 (gap +6.4407)
+[2026-12-07 14:10:24]   N=38 gen 7 best=-167.487688 (gap +6.4407)
+[2026-12-07 14:10:29]   N=38 gen 8 best=-167.487688 (gap +6.4407)

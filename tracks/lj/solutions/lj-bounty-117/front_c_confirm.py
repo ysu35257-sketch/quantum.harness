@@ -15,6 +15,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 sys.path.insert(0, HERE)
 
 import motif_ga as M  # noqa: E402
+import numpy as np  # noqa: E402
 
 # redirect baseline + record points to Doye data
 M.BASELINE = os.path.join(REPO, ".knowledge", "lj-clusters",
@@ -35,10 +36,13 @@ def load_record_points(n):
     with open(path, "r", encoding="utf-8") as fh:
         for line in fh:
             parts = line.split()
-            if len(parts) >= 4 and parts[0] == "LJ":
-                pts.append((float(parts[1]), float(parts[2]),
-                            float(parts[3])))
-    return pts if len(pts) == n else None
+            if len(parts) >= 4:
+                try:
+                    pts.append((float(parts[1]), float(parts[2]),
+                                float(parts[3])))
+                except ValueError:
+                    continue  # header/comment lines
+    return np.array(pts) if len(pts) == n else None
 
 
 M.load_record_points = load_record_points
@@ -49,6 +53,9 @@ SEED = 20261207
 
 def main():
     baseline = M.load_baseline()
+    # doye_records.json stores plain floats; motif_ga expects {"energy": ...}
+    baseline = {k: (v if isinstance(v, dict) else {"energy": v})
+                for k, v in baseline.items()}
     results = []
     for n in PREY:
         if n not in baseline:  # load_baseline() returns int keys
