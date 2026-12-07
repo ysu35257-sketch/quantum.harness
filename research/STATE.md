@@ -164,3 +164,20 @@
   report.json records_beaten=0, campaign log confirms "records beaten: 0/8".
 - Fork gap-hunters in sync with local HEAD 3be3c97 (ls-remote verified).
 - Kill criterion met; five improvement paths exhausted on 8 prey sizes.
+
+# Challenge #117 — Track 5 phase 2 (2026-12-07 11:40): new fronts A + C
+- Phase 1 closed (cycle 12): Doye N<=150 8 deceptive sizes exhausted, 0/8 beaten.
+- Front A DONE: external N>150 baseline fetched (Nankai/Shao LJ151-309 table,
+  https://chinfo.nankai.edu.cn/chmm/pubmats/LJ/). build_n150_baseline.py parses
+  energy table + point files, pure-Python double-precision recompute:
+  157/159 verified (delta <= 1e-4); N=291 (3.1e-2) and N=293 (3.1e-4) rejected.
+  Baseline: .knowledge/lj-clusters/n150_baseline.json (raw gitignored).
+- Front C DONE: motif_ga.py implemented — shell-aware cut-and-splice (radial
+  shell-order cut, core of A + surface of B), surface-only mutation, shell
+  swap, exotic surface graft; pop=10, gens=12, L-BFGS local search + 60-step
+  BH relay; record-anchored seeding 40%; checkpoint per (N,seed).
+- Smoke test N=151: pipeline works; GA converges onto record (Mackay
+  icosahedral size, record basin robust — expected).
+- Campaign running: prey 161,200,231,260 x 1 seed (structural transition
+  zone 231-260 = lowest record certainty per literature). Log: motif_ga.log.
+- Committed c1db42d, pushed to gap-hunters.
